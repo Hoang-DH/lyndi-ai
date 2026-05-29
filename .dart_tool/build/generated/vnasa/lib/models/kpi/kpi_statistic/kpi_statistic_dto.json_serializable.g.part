@@ -1,0 +1,21 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+KpiStatisticDto _$KpiStatisticDtoFromJson(Map<String, dynamic> json) =>
+    KpiStatisticDto(
+      json['key'] as String,
+      (json['total'] as num?)?.toDouble(),
+      (json['completed'] as num?)?.toDouble(),
+      (json['uncompleted'] as num?)?.toDouble(),
+      (json['final_score'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$KpiStatisticDtoToJson(KpiStatisticDto instance) =>
+    <String, dynamic>{
+      'key': instance.key,
+      'total': instance.total,
+      'completed': instance.completed,
+      'uncompleted': instance.uncompleted,
+      'final_score': instance.finalScore,
+    };

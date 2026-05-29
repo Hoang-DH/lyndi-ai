@@ -1,0 +1,31 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ApproverRevieweesDto _$ApproverRevieweesDtoFromJson(
+  Map<String, dynamic> json,
+) => ApproverRevieweesDto(
+  (json['total'] as num?)?.toInt(),
+  (json['total_un_approved'] as num?)?.toInt(),
+  (json['total_approved'] as num?)?.toInt(),
+  (json['un_approved_list'] as List<dynamic>?)
+      ?.map((e) => RevieweesDataDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  (json['approved_list'] as List<dynamic>?)
+      ?.map((e) => RevieweesDataDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  (json['declined_list'] as List<dynamic>?)
+      ?.map((e) => RevieweesDataDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$ApproverRevieweesDtoToJson(
+  ApproverRevieweesDto instance,
+) => <String, dynamic>{
+  'total': instance.total,
+  'total_un_approved': instance.totalUnApproved,
+  'total_approved': instance.totalApproved,
+  'un_approved_list': instance.unApprovedList,
+  'approved_list': instance.approvedList,
+  'declined_list': instance.declinedList,
+};

@@ -1,0 +1,43 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+RedemptionPendingRowDto _$RedemptionPendingRowDtoFromJson(
+  Map<String, dynamic> json,
+) => RedemptionPendingRowDto(
+  redemptionId: (json['redemption_id'] as num?)?.toInt(),
+  catalogItemId: (json['catalog_item_id'] as num?)?.toInt(),
+  itemCode: json['item_code'] as String?,
+  imageUrl: json['image_url'] as String?,
+  name: json['name'] as String?,
+  warehouseId: (json['warehouse_id'] as num?)?.toInt(),
+  warehouseName: json['warehouse_name'] as String?,
+  pointPrice: (json['point_price'] as num?)?.toInt(),
+  shortDescription: json['short_description'] as String?,
+  quantity: (json['quantity'] as num?)?.toInt(),
+  totalPoints: (json['total_points'] as num?)?.toInt(),
+  createdAt: json['created_at'] == null
+      ? null
+      : DateTime.parse(json['created_at'] as String),
+  canRecall: json['can_recall'] as bool?,
+  canShowQr: json['can_show_qr'] as bool?,
+);
+
+Map<String, dynamic> _$RedemptionPendingRowDtoToJson(
+  RedemptionPendingRowDto instance,
+) => <String, dynamic>{
+  'redemption_id': instance.redemptionId,
+  'catalog_item_id': instance.catalogItemId,
+  'item_code': instance.itemCode,
+  'image_url': instance.imageUrl,
+  'name': instance.name,
+  'warehouse_id': instance.warehouseId,
+  'warehouse_name': instance.warehouseName,
+  'point_price': instance.pointPrice,
+  'short_description': instance.shortDescription,
+  'quantity': instance.quantity,
+  'total_points': instance.totalPoints,
+  'created_at': instance.createdAt?.toIso8601String(),
+  'can_recall': instance.canRecall,
+  'can_show_qr': instance.canShowQr,
+};

@@ -1,0 +1,19 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ActivePeriodsDto _$ActivePeriodsDtoFromJson(Map<String, dynamic> json) =>
+    ActivePeriodsDto(
+      (json['active_month'] as num?)?.toInt(),
+      (json['active_year'] as num?)?.toInt(),
+      json['end_date'] == null
+          ? null
+          : DateTime.parse(json['end_date'] as String),
+    );
+
+Map<String, dynamic> _$ActivePeriodsDtoToJson(ActivePeriodsDto instance) =>
+    <String, dynamic>{
+      'active_month': instance.activeMonth,
+      'active_year': instance.activeYear,
+      'end_date': instance.endDate?.toIso8601String(),
+    };

@@ -1,0 +1,17 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ApproverDeclincePayload _$ApproverDeclincePayloadFromJson(
+  Map<String, dynamic> json,
+) => ApproverDeclincePayload(
+  (json['id'] as num).toInt(),
+  (json['decision_reason'] as num).toInt(),
+);
+
+Map<String, dynamic> _$ApproverDeclincePayloadToJson(
+  ApproverDeclincePayload instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'decision_reason': instance.decisionReason,
+};

@@ -1,0 +1,45 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+UnderReviewReportInnovationItemDto _$UnderReviewReportInnovationItemDtoFromJson(
+  Map<String, dynamic> json,
+) => UnderReviewReportInnovationItemDto(
+  id: (json['id'] as num?)?.toInt(),
+  title: json['title'] as String?,
+  description: json['description'] as String?,
+  status: json['status'] as String?,
+  attachments: (json['attachments'] as List<dynamic>)
+      .map(
+        (e) => e == null
+            ? null
+            : AttachmentInnovationDto.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+  createdAt: json['created_at'] == null
+      ? null
+      : DateTime.parse(json['created_at'] as String),
+  updatedAt: json['updated_at'] == null
+      ? null
+      : DateTime.parse(json['updated_at'] as String),
+  solutionId: (json['solution_id'] as num?)?.toInt(),
+  solutionTitle: json['solution_title'] as String?,
+  solutionDescription: json['solution_description'] as String?,
+  solutionMajor: json['solution_major'] as String?,
+);
+
+Map<String, dynamic> _$UnderReviewReportInnovationItemDtoToJson(
+  UnderReviewReportInnovationItemDto instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'description': instance.description,
+  'status': instance.status,
+  'attachments': instance.attachments,
+  'created_at': instance.createdAt?.toIso8601String(),
+  'updated_at': instance.updatedAt?.toIso8601String(),
+  'solution_id': instance.solutionId,
+  'solution_title': instance.solutionTitle,
+  'solution_description': instance.solutionDescription,
+  'solution_major': instance.solutionMajor,
+};

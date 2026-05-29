@@ -1,0 +1,30 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+InitiativeCopyrightFeedbackListDto _$InitiativeCopyrightFeedbackListDtoFromJson(
+  Map<String, dynamic> json,
+) => InitiativeCopyrightFeedbackListDto(
+  totalFeedbacks: (json['total_feedbacks'] as num?)?.toInt(),
+  disagreedCount: (json['disagreed_count'] as num?)?.toInt(),
+  agreedRate: (json['agreed_rate'] as num?)?.toDouble(),
+  data: (json['data'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            InnovationCopyrightFeedbackDto.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+  totalPages: (json['total_pages'] as num?)?.toInt(),
+  totalRecords: (json['total_records'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$InitiativeCopyrightFeedbackListDtoToJson(
+  InitiativeCopyrightFeedbackListDto instance,
+) => <String, dynamic>{
+  'total_feedbacks': instance.totalFeedbacks,
+  'disagreed_count': instance.disagreedCount,
+  'agreed_rate': instance.agreedRate,
+  'data': instance.data,
+  'total_pages': instance.totalPages,
+  'total_records': instance.totalRecords,
+};

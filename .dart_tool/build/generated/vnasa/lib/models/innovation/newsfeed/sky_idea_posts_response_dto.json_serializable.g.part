@@ -1,0 +1,25 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+SkyIdeaPostsResponseDto _$SkyIdeaPostsResponseDtoFromJson(
+  Map<String, dynamic> json,
+) => SkyIdeaPostsResponseDto(
+  total: (json['total'] as num).toInt(),
+  data: (json['data'] as List<dynamic>)
+      .map((e) => SkyIdeaPostDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  page: (json['page'] as num).toInt(),
+  size: (json['size'] as num).toInt(),
+  totalPages: (json['total_pages'] as num).toInt(),
+);
+
+Map<String, dynamic> _$SkyIdeaPostsResponseDtoToJson(
+  SkyIdeaPostsResponseDto instance,
+) => <String, dynamic>{
+  'total': instance.total,
+  'data': instance.data,
+  'page': instance.page,
+  'size': instance.size,
+  'total_pages': instance.totalPages,
+};

@@ -1,0 +1,19 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+TotalProfilesDto _$TotalProfilesDtoFromJson(Map<String, dynamic> json) =>
+    TotalProfilesDto(
+      totalIdeas: (json['total_ideas'] as num?)?.toInt(),
+      totalSolutions: (json['total_solutions'] as num?)?.toInt(),
+      totalInnovations: (json['total_innovations'] as num?)?.toInt(),
+      total: (json['total'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$TotalProfilesDtoToJson(TotalProfilesDto instance) =>
+    <String, dynamic>{
+      'total_ideas': instance.totalIdeas,
+      'total_solutions': instance.totalSolutions,
+      'total_innovations': instance.totalInnovations,
+      'total': instance.total,
+    };

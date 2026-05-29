@@ -1,0 +1,30 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ApplyLevelsDto _$ApplyLevelsDtoFromJson(Map<String, dynamic> json) =>
+    ApplyLevelsDto(
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => ApplyLevelDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      total: (json['total'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$ApplyLevelsDtoToJson(ApplyLevelsDto instance) =>
+    <String, dynamic>{'data': instance.data, 'total': instance.total};
+
+ApplyLevelDto _$ApplyLevelDtoFromJson(Map<String, dynamic> json) =>
+    ApplyLevelDto(
+      id: (json['id'] as num?)?.toInt(),
+      code: json['code'] as String?,
+      name: json['name'] as String?,
+      description: json['description'] as String?,
+    );
+
+Map<String, dynamic> _$ApplyLevelDtoToJson(ApplyLevelDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'code': instance.code,
+      'name': instance.name,
+      'description': instance.description,
+    };

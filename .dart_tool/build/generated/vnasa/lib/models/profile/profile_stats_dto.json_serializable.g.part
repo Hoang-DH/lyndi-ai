@@ -1,0 +1,25 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ProfileStatsDto _$ProfileStatsDtoFromJson(Map<String, dynamic> json) =>
+    ProfileStatsDto(
+      totalXp: (json['total_xp'] as num?)?.toInt(),
+      currentStreak: (json['current_streak'] as num?)?.toInt(),
+      lastCheckinDate: json['last_checkin_date'] as String?,
+      levelNumber: (json['level_number'] as num?)?.toInt(),
+      levelName: json['level_name'] as String?,
+      tier: json['tier'] as String?,
+      nextLevelMinXp: (json['next_level_min_xp'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$ProfileStatsDtoToJson(ProfileStatsDto instance) =>
+    <String, dynamic>{
+      'total_xp': instance.totalXp,
+      'current_streak': instance.currentStreak,
+      'last_checkin_date': instance.lastCheckinDate,
+      'level_number': instance.levelNumber,
+      'level_name': instance.levelName,
+      'tier': instance.tier,
+      'next_level_min_xp': instance.nextLevelMinXp,
+    };

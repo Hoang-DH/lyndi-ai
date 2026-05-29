@@ -1,0 +1,38 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ReviewerApprovePayload _$ReviewerApprovePayloadFromJson(
+  Map<String, dynamic> json,
+) => ReviewerApprovePayload(
+  (json['id'] as num).toInt(),
+  (json['score'] as num).toInt(),
+  json['note'] as String?,
+  json['user_assigned_request'] == null
+      ? null
+      : UserAssignedRequest.fromJson(
+          json['user_assigned_request'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$ReviewerApprovePayloadToJson(
+  ReviewerApprovePayload instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'score': instance.score,
+  'note': instance.note,
+  'user_assigned_request': instance.userAssignedRequest,
+};
+
+UserAssignedRequest _$UserAssignedRequestFromJson(Map<String, dynamic> json) =>
+    UserAssignedRequest(
+      (json['user_id'] as num).toInt(),
+      json['assigned_role'] as String,
+    );
+
+Map<String, dynamic> _$UserAssignedRequestToJson(
+  UserAssignedRequest instance,
+) => <String, dynamic>{
+  'user_id': instance.userId,
+  'assigned_role': instance.assignedRole,
+};

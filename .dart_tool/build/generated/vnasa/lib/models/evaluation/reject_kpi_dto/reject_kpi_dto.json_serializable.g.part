@@ -1,0 +1,11 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+RejectKpiDto _$RejectKpiDtoFromJson(Map<String, dynamic> json) => RejectKpiDto(
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+);
+
+Map<String, dynamic> _$RejectKpiDtoToJson(RejectKpiDto instance) =>
+    <String, dynamic>{'success': instance.success, 'message': instance.message};

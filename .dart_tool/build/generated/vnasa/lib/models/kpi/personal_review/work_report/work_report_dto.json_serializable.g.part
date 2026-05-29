@@ -1,0 +1,55 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+WorkReportDto _$WorkReportDtoFromJson(Map<String, dynamic> json) =>
+    WorkReportDto(
+      (json['id'] as num?)?.toInt(),
+      json['document_number'] as String?,
+      json['title'] as String?,
+      json['work_report'] as String?,
+      json['work_content'] as String?,
+      json['assigned_date'] == null
+          ? null
+          : DateTime.parse(json['assigned_date'] as String),
+      json['due_date'] == null
+          ? null
+          : DateTime.parse(json['due_date'] as String),
+      json['role_type'] as String?,
+      json['status'] as String?,
+      json['completion_status'] as String?,
+      json['type'] as String?,
+      (json['user_assigned_id'] as num?)?.toInt(),
+      (json['actual_value'] as num?)?.toInt(),
+      json['note'] as String?,
+      (json['user_id'] as num?)?.toInt(),
+      json['user_full_name'] as String?,
+      json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String),
+      json['updated_at'] == null
+          ? null
+          : DateTime.parse(json['updated_at'] as String),
+    );
+
+Map<String, dynamic> _$WorkReportDtoToJson(WorkReportDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'document_number': instance.documentNumber,
+      'title': instance.title,
+      'work_report': instance.workReport,
+      'work_content': instance.workContent,
+      'assigned_date': instance.assignedDate?.toIso8601String(),
+      'due_date': instance.dueDate?.toIso8601String(),
+      'role_type': instance.roleType,
+      'status': instance.status,
+      'completion_status': instance.completionStatus,
+      'type': instance.type,
+      'user_assigned_id': instance.userAssignedId,
+      'actual_value': instance.actualValue,
+      'note': instance.note,
+      'user_id': instance.userId,
+      'user_full_name': instance.userFullName,
+      'created_at': instance.createdAt?.toIso8601String(),
+      'updated_at': instance.updatedAt?.toIso8601String(),
+    };

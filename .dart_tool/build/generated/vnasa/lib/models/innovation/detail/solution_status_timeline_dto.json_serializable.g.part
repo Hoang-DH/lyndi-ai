@@ -1,0 +1,51 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+SolutionStatusTimelineListDto _$SolutionStatusTimelineListDtoFromJson(
+  Map<String, dynamic> json,
+) => SolutionStatusTimelineListDto(
+  data: (json['data'] as List<dynamic>?)
+      ?.map(
+        (e) => SolutionStatusTimelineDto.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+  total: (json['total'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$SolutionStatusTimelineListDtoToJson(
+  SolutionStatusTimelineListDto instance,
+) => <String, dynamic>{'data': instance.data, 'total': instance.total};
+
+SolutionStatusTimelineDto _$SolutionStatusTimelineDtoFromJson(
+  Map<String, dynamic> json,
+) => SolutionStatusTimelineDto(
+  status: ProcessStatus.fromString(json['status'] as String?),
+  lastTime: json['last_time'] == null
+      ? null
+      : DateTime.parse(json['last_time'] as String),
+);
+
+Map<String, dynamic> _$SolutionStatusTimelineDtoToJson(
+  SolutionStatusTimelineDto instance,
+) => <String, dynamic>{
+  'status': _$ProcessStatusEnumMap[instance.status],
+  'last_time': instance.lastTime?.toIso8601String(),
+};
+
+const _$ProcessStatusEnumMap = {
+  ProcessStatus.draft: 'draft',
+  ProcessStatus.needMoreInfo: 'needMoreInfo',
+  ProcessStatus.underReview: 'underReview',
+  ProcessStatus.pendingApproval: 'pendingApproval',
+  ProcessStatus.approvedPendingExpert: 'approvedPendingExpert',
+  ProcessStatus.expertReviewed: 'expertReviewed',
+  ProcessStatus.approved: 'approved',
+  ProcessStatus.rejected: 'rejected',
+  ProcessStatus.copyrightChecking: 'copyrightChecking',
+  ProcessStatus.copyrightReviewed: 'copyrightReviewed',
+  ProcessStatus.pendingInspection: 'pendingInspection',
+  ProcessStatus.underAssessment: 'underAssessment',
+  ProcessStatus.assessed: 'assessed',
+  ProcessStatus.unknown: 'unknown',
+};

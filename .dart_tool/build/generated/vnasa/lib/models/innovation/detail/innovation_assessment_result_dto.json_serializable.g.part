@@ -1,0 +1,63 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+AssessmentResult _$AssessmentResultFromJson(Map<String, dynamic> json) =>
+    AssessmentResult(
+      finalScore: (json['final_score'] as num).toInt(),
+      comment: json['comment'] as String?,
+      criteriaResults: (json['criteria_results'] as List<dynamic>)
+          .map((e) => CriteriaResult.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      passed: json['passed'] as bool,
+      hasValue: json['has_value'] as bool?,
+    );
+
+ExpertReviewResult _$ExpertReviewResultFromJson(Map<String, dynamic> json) =>
+    ExpertReviewResult(
+      expertId: (json['expert_id'] as num?)?.toInt(),
+      expertName: json['expert_name'] as String?,
+      status: json['status'] as String?,
+      dueDate: json['due_date'] as String?,
+      note: json['note'] as String?,
+      positionName: json['position_name'] as String?,
+      domainName: json['domain_name'] as String?,
+      avatarUrl: json['avatar_url'] as String?,
+      scores: (json['scores'] as List<dynamic>?)
+          ?.map((e) => ExpertCriteriaScore.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+ExpertCriteriaScore _$ExpertCriteriaScoreFromJson(Map<String, dynamic> json) =>
+    ExpertCriteriaScore(
+      criteriaId: (json['criteria_id'] as num).toInt(),
+      score: (json['score'] as num).toDouble(),
+    );
+
+CriteriaResponse _$CriteriaResponseFromJson(Map<String, dynamic> json) =>
+    CriteriaResponse(
+      data: (json['data'] as List<dynamic>)
+          .map((e) => CriteriaResult.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      total: (json['total'] as num).toInt(),
+    );
+
+CriteriaResult _$CriteriaResultFromJson(Map<String, dynamic> json) =>
+    CriteriaResult(
+      id: (json['id'] as num).toInt(),
+      name: json['name'] as String,
+      description: json['description'] as String,
+      maxScore: (json['max_score'] as num).toInt(),
+      score: (json['score'] as num?)?.toInt(),
+      code: json['code'] as String?,
+      type: json['type'] as String?,
+      detailConfig: (json['detail_config'] as List<dynamic>?)
+          ?.map((e) => DetailConfig.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+DetailConfig _$DetailConfigFromJson(Map<String, dynamic> json) => DetailConfig(
+  score: json['score'] as String?,
+  title: json['title'] as String?,
+  description: json['description'] as String?,
+);

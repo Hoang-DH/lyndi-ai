@@ -1,0 +1,22 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ReviewLevelsStatisticDto _$ReviewLevelsStatisticDtoFromJson(
+  Map<String, dynamic> json,
+) => ReviewLevelsStatisticDto(
+  (json['total'] as num).toInt(),
+  (json['kpi_level'] as List<dynamic>)
+      .map((e) => ReviewLevelDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$ReviewLevelsStatisticDtoToJson(
+  ReviewLevelsStatisticDto instance,
+) => <String, dynamic>{'total': instance.total, 'kpi_level': instance.kpiLevel};
+
+ReviewLevelDto _$ReviewLevelDtoFromJson(Map<String, dynamic> json) =>
+    ReviewLevelDto(json['level'] as String, (json['count'] as num).toInt());
+
+Map<String, dynamic> _$ReviewLevelDtoToJson(ReviewLevelDto instance) =>
+    <String, dynamic>{'level': instance.level, 'count': instance.count};

@@ -1,0 +1,93 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CoAuthorsResponse _$CoAuthorsResponseFromJson(Map<String, dynamic> json) =>
+    CoAuthorsResponse(
+      content: (json['content'] as List<dynamic>?)
+          ?.map((e) => CoAuthor.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      pageable: json['pageable'] == null
+          ? null
+          : Pageable.fromJson(json['pageable'] as Map<String, dynamic>),
+      last: json['last'] as bool?,
+      totalPages: (json['total_pages'] as num?)?.toInt(),
+      totalElements: (json['total_elements'] as num?)?.toInt(),
+      size: (json['size'] as num?)?.toInt(),
+      number: (json['number'] as num?)?.toInt(),
+      sort: json['sort'] == null
+          ? null
+          : SortInfo.fromJson(json['sort'] as Map<String, dynamic>),
+      first: json['first'] as bool?,
+      numberOfElements: (json['number_of_elements'] as num?)?.toInt(),
+      empty: json['empty'] as bool?,
+    );
+
+Map<String, dynamic> _$CoAuthorsResponseToJson(CoAuthorsResponse instance) =>
+    <String, dynamic>{
+      'content': instance.content,
+      'pageable': instance.pageable,
+      'last': instance.last,
+      'total_pages': instance.totalPages,
+      'total_elements': instance.totalElements,
+      'size': instance.size,
+      'number': instance.number,
+      'sort': instance.sort,
+      'first': instance.first,
+      'number_of_elements': instance.numberOfElements,
+      'empty': instance.empty,
+    };
+
+Pageable _$PageableFromJson(Map<String, dynamic> json) => Pageable(
+  pageNumber: (json['page_number'] as num?)?.toInt(),
+  pageSize: (json['page_size'] as num?)?.toInt(),
+  sort: json['sort'] == null
+      ? null
+      : SortInfo.fromJson(json['sort'] as Map<String, dynamic>),
+  offset: (json['offset'] as num?)?.toInt(),
+  paged: json['paged'] as bool?,
+  unpaged: json['unpaged'] as bool?,
+);
+
+Map<String, dynamic> _$PageableToJson(Pageable instance) => <String, dynamic>{
+  'page_number': instance.pageNumber,
+  'page_size': instance.pageSize,
+  'sort': instance.sort,
+  'offset': instance.offset,
+  'paged': instance.paged,
+  'unpaged': instance.unpaged,
+};
+
+SortInfo _$SortInfoFromJson(Map<String, dynamic> json) => SortInfo(
+  empty: json['empty'] as bool?,
+  sorted: json['sorted'] as bool?,
+  unsorted: json['unsorted'] as bool?,
+);
+
+Map<String, dynamic> _$SortInfoToJson(SortInfo instance) => <String, dynamic>{
+  'empty': instance.empty,
+  'sorted': instance.sorted,
+  'unsorted': instance.unsorted,
+};
+
+CoAuthor _$CoAuthorFromJson(Map<String, dynamic> json) => CoAuthor(
+  userId: (json['user_id'] as num?)?.toInt(),
+  imageProfileUrl: json['image_profile_url'] as String?,
+  fullName: json['full_name'] as String?,
+  domainId: (json['domain_id'] as num?)?.toInt(),
+  domainName: json['domain_name'] as String?,
+  positionName: json['position_name'] as String?,
+  role: json['role'] as String?,
+  contribution: (json['contribution'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$CoAuthorToJson(CoAuthor instance) => <String, dynamic>{
+  'user_id': instance.userId,
+  'image_profile_url': instance.imageProfileUrl,
+  'full_name': instance.fullName,
+  'domain_id': instance.domainId,
+  'domain_name': instance.domainName,
+  'position_name': instance.positionName,
+  'role': instance.role,
+  'contribution': instance.contribution,
+};

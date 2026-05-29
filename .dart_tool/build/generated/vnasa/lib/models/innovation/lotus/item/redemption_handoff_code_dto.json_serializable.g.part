@@ -1,0 +1,25 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+RedemptionHandoffCodeDto _$RedemptionHandoffCodeDtoFromJson(
+  Map<String, dynamic> json,
+) => RedemptionHandoffCodeDto(
+  redemptionId: (json['redemption_id'] as num?)?.toInt(),
+  redemptionCode: json['redemption_code'] as String?,
+  supportUserDisplayName: json['support_user_display_name'] as String?,
+  supportUserJobTitle: json['support_user_job_title'] as String?,
+  warehouseName: json['warehouse_name'] as String?,
+  pickupInstructions: json['pickup_instructions'] as String?,
+);
+
+Map<String, dynamic> _$RedemptionHandoffCodeDtoToJson(
+  RedemptionHandoffCodeDto instance,
+) => <String, dynamic>{
+  'redemption_id': instance.redemptionId,
+  'redemption_code': instance.redemptionCode,
+  'support_user_display_name': instance.supportUserDisplayName,
+  'support_user_job_title': instance.supportUserJobTitle,
+  'warehouse_name': instance.warehouseName,
+  'pickup_instructions': instance.pickupInstructions,
+};

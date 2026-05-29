@@ -1,0 +1,17 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+SkyIdeaVoteDto _$SkyIdeaVoteDtoFromJson(Map<String, dynamic> json) =>
+    SkyIdeaVoteDto(
+      targetType: json['target_type'] as String,
+      targetId: (json['target_id'] as num).toInt(),
+      value: json['value'],
+    );
+
+Map<String, dynamic> _$SkyIdeaVoteDtoToJson(SkyIdeaVoteDto instance) =>
+    <String, dynamic>{
+      'target_type': instance.targetType,
+      'target_id': instance.targetId,
+      'value': instance.value,
+    };

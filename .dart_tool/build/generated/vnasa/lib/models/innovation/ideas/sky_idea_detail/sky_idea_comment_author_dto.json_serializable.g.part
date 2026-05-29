@@ -1,0 +1,19 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+SkyIdeaCommentAuthorDto _$SkyIdeaCommentAuthorDtoFromJson(
+  Map<String, dynamic> json,
+) => SkyIdeaCommentAuthorDto(
+  email: json['email'] as String,
+  firstName: json['first_name'] as String,
+  lastName: json['last_name'] as String,
+);
+
+Map<String, dynamic> _$SkyIdeaCommentAuthorDtoToJson(
+  SkyIdeaCommentAuthorDto instance,
+) => <String, dynamic>{
+  'email': instance.email,
+  'first_name': instance.firstName,
+  'last_name': instance.lastName,
+};

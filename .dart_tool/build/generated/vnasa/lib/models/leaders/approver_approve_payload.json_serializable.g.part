@@ -1,0 +1,19 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ApproverApprovePayload _$ApproverApprovePayloadFromJson(
+  Map<String, dynamic> json,
+) => ApproverApprovePayload(
+  (json['id'] as num).toInt(),
+  (json['score'] as num).toInt(),
+  json['note'] as String?,
+);
+
+Map<String, dynamic> _$ApproverApprovePayloadToJson(
+  ApproverApprovePayload instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'score': instance.score,
+  'note': instance.note,
+};

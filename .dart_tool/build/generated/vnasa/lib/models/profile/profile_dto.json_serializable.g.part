@@ -1,0 +1,39 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ProfileDto _$ProfileDtoFromJson(Map<String, dynamic> json) => ProfileDto(
+  (json['total'] as num).toInt(),
+  (json['data'] as List<dynamic>)
+      .map((e) => ProfileDataDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$ProfileDtoToJson(ProfileDto instance) =>
+    <String, dynamic>{'total': instance.total, 'data': instance.data};
+
+ProfileDataDto _$ProfileDataDtoFromJson(Map<String, dynamic> json) =>
+    ProfileDataDto(
+      (json['user_id'] as num?)?.toInt(),
+      json['full_name'] as String?,
+      json['department_name'] as String?,
+      json['phone_number'] as String?,
+      json['image_profile_url'] as String?,
+      json['email'] as String?,
+      json['role'] as String?,
+      json['role_title'] as String?,
+      json['position'] as String?,
+    );
+
+Map<String, dynamic> _$ProfileDataDtoToJson(ProfileDataDto instance) =>
+    <String, dynamic>{
+      'user_id': instance.userId,
+      'full_name': instance.fullName,
+      'department_name': instance.departmentName,
+      'phone_number': instance.phoneNumber,
+      'image_profile_url': instance.imageProfileUrl,
+      'email': instance.email,
+      'role': instance.role,
+      'role_title': instance.roleTitle,
+      'position': instance.position,
+    };

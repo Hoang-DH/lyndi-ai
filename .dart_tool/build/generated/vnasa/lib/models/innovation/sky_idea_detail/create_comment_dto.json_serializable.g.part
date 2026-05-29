@@ -1,0 +1,9 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CreateCommentDto _$CreateCommentDtoFromJson(Map<String, dynamic> json) =>
+    CreateCommentDto(id: (json['id'] as num).toInt());
+
+Map<String, dynamic> _$CreateCommentDtoToJson(CreateCommentDto instance) =>
+    <String, dynamic>{'id': instance.id};

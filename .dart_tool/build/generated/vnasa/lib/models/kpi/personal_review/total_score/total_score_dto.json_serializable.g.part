@@ -1,0 +1,17 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+TotalScoreDto _$TotalScoreDtoFromJson(Map<String, dynamic> json) =>
+    TotalScoreDto(
+      (json['total_score'] as num?)?.toInt(),
+      json['message'] as String?,
+      (json['kpi_result_id'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$TotalScoreDtoToJson(TotalScoreDto instance) =>
+    <String, dynamic>{
+      'total_score': instance.totalScore,
+      'message': instance.message,
+      'kpi_result_id': instance.kpiResultId,
+    };

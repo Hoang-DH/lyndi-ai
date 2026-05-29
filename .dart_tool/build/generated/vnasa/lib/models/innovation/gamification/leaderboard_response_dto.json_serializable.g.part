@@ -1,0 +1,16 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+LeaderboardResponseDto _$LeaderboardResponseDtoFromJson(
+  Map<String, dynamic> json,
+) => LeaderboardResponseDto(
+  total: (json['total'] as num).toInt(),
+  data: (json['data'] as List<dynamic>)
+      .map((e) => LeaderboardItemDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$LeaderboardResponseDtoToJson(
+  LeaderboardResponseDto instance,
+) => <String, dynamic>{'total': instance.total, 'data': instance.data};

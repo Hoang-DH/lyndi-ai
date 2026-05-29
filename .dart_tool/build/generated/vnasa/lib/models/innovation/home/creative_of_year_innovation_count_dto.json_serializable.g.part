@@ -1,0 +1,21 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CreativeOfYearInnovationCountDto _$CreativeOfYearInnovationCountDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeOfYearInnovationCountDto(
+  totalIdeas: (json['total_ideas'] as num?)?.toInt(),
+  totalSolutions: (json['total_solutions'] as num?)?.toInt(),
+  totalInnovations: (json['total_innovations'] as num?)?.toInt(),
+  year: (json['year'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$CreativeOfYearInnovationCountDtoToJson(
+  CreativeOfYearInnovationCountDto instance,
+) => <String, dynamic>{
+  'total_ideas': instance.totalIdeas,
+  'total_solutions': instance.totalSolutions,
+  'total_innovations': instance.totalInnovations,
+  'year': instance.year,
+};

@@ -1,0 +1,187 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+KpiRevieweeDto _$KpiRevieweeDtoFromJson(
+  Map<String, dynamic> json,
+) => KpiRevieweeDto(
+  resultId: (json['result_id'] as num?)?.toInt(),
+  firstName: json['first_name'] as String?,
+  lastName: json['last_name'] as String?,
+  position: json['position'] as String?,
+  positionGroup: json['position_group'] as String?,
+  selfEstimatedLevel: (json['self_estimated_level'] as num?)?.toInt(),
+  levelEstimatedBySystem: (json['level_estimated_by_system'] as num?)?.toInt(),
+  theFirstLevelBySystem: (json['the_first_level_by_system'] as num?)?.toInt(),
+  kpiReviewResultResponses:
+      (json['kpi_review_result_responses'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                KpiReviewResultResponseDto.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
+  reviewResultByReviewer: json['review_result_by_reviewer'] == null
+      ? null
+      : KpiReviewResultResponseDto.fromJson(
+          json['review_result_by_reviewer'] as Map<String, dynamic>,
+        ),
+  reviewResultByApprover: json['review_result_by_approver'] == null
+      ? null
+      : KpiReviewResultResponseDto.fromJson(
+          json['review_result_by_approver'] as Map<String, dynamic>,
+        ),
+  revieweeNote: json['reviewee_note'] as String?,
+  kpiPeriod: json['kpi_period'] == null
+      ? null
+      : KpiPeriodDto.fromJson(json['kpi_period'] as Map<String, dynamic>),
+  approverUser: json['approver_user'] == null
+      ? null
+      : KpiUserDto.fromJson(json['approver_user'] as Map<String, dynamic>),
+  reviewers: (json['reviewers'] as List<dynamic>?)
+      ?.map((e) => KpiUserDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  evaluator: json['evaluator'] == null
+      ? null
+      : KpiUserDto.fromJson(json['evaluator'] as Map<String, dynamic>),
+  createdAt: json['created_at'] as String?,
+  updatedAt: json['updated_at'] as String?,
+  systemLevelCreatedAt: json['system_level_created_at'] as String?,
+  systemLevelUpdatedAt: json['system_level_updated_at'] as String?,
+  selfEstimationUpdatedAt: json['self_estimation_updated_at'] as String?,
+  approved: json['approved'] as bool?,
+);
+
+Map<String, dynamic> _$KpiRevieweeDtoToJson(KpiRevieweeDto instance) =>
+    <String, dynamic>{
+      'result_id': instance.resultId,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'position': instance.position,
+      'position_group': instance.positionGroup,
+      'self_estimated_level': instance.selfEstimatedLevel,
+      'level_estimated_by_system': instance.levelEstimatedBySystem,
+      'the_first_level_by_system': instance.theFirstLevelBySystem,
+      'kpi_review_result_responses': instance.kpiReviewResultResponses,
+      'review_result_by_reviewer': instance.reviewResultByReviewer,
+      'review_result_by_approver': instance.reviewResultByApprover,
+      'reviewee_note': instance.revieweeNote,
+      'kpi_period': instance.kpiPeriod,
+      'approver_user': instance.approverUser,
+      'reviewers': instance.reviewers,
+      'evaluator': instance.evaluator,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
+      'system_level_created_at': instance.systemLevelCreatedAt,
+      'system_level_updated_at': instance.systemLevelUpdatedAt,
+      'self_estimation_updated_at': instance.selfEstimationUpdatedAt,
+      'approved': instance.approved,
+    };
+
+KpiReviewResultResponseDto _$KpiReviewResultResponseDtoFromJson(
+  Map<String, dynamic> json,
+) => KpiReviewResultResponseDto(
+  id: (json['id'] as num?)?.toInt(),
+  user: json['user'] == null
+      ? null
+      : KpiResultUserDto.fromJson(json['user'] as Map<String, dynamic>),
+  status:
+      $enumDecodeNullable(
+        _$KpiReviewStatusEnumMap,
+        json['status'],
+        unknownValue: KpiReviewStatus.pending,
+      ) ??
+      KpiReviewStatus.pending,
+  score: json['score'] as num?,
+  level: (json['level'] as num?)?.toInt(),
+  type: json['type'] as String?,
+  declinedReasons: (json['declined_reasons'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  note: json['note'] as String?,
+  createdAt: json['created_at'] as String?,
+  updatedAt: json['updated_at'] as String?,
+  systemLevelCreatedAt: json['system_level_created_at'] as String?,
+  systemLevelUpdatedAt: json['system_level_updated_at'] as String?,
+);
+
+Map<String, dynamic> _$KpiReviewResultResponseDtoToJson(
+  KpiReviewResultResponseDto instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'user': instance.user,
+  'status': _$KpiReviewStatusEnumMap[instance.status]!,
+  'score': instance.score,
+  'level': instance.level,
+  'type': instance.type,
+  'declined_reasons': instance.declinedReasons,
+  'note': instance.note,
+  'created_at': instance.createdAt,
+  'updated_at': instance.updatedAt,
+  'system_level_created_at': instance.systemLevelCreatedAt,
+  'system_level_updated_at': instance.systemLevelUpdatedAt,
+};
+
+const _$KpiReviewStatusEnumMap = {
+  KpiReviewStatus.pending: 'PENDING',
+  KpiReviewStatus.inReview: 'IN_REVIEW',
+  KpiReviewStatus.declined: 'DECLINED',
+  KpiReviewStatus.approve: 'APPROVE',
+};
+
+KpiResultUserDto _$KpiResultUserDtoFromJson(Map<String, dynamic> json) =>
+    KpiResultUserDto(
+      userId: (json['user_id'] as num?)?.toInt(),
+      firstName: json['first_name'] as String?,
+      lastName: json['last_name'] as String?,
+      position: json['position'] as String?,
+    );
+
+Map<String, dynamic> _$KpiResultUserDtoToJson(KpiResultUserDto instance) =>
+    <String, dynamic>{
+      'user_id': instance.userId,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'position': instance.position,
+    };
+
+KpiUserDto _$KpiUserDtoFromJson(Map<String, dynamic> json) => KpiUserDto(
+  id: (json['id'] as num?)?.toInt(),
+  lastName: json['lastname'] as String?,
+  firstName: json['firstname'] as String?,
+  position: json['position'] as String?,
+  positionGroup: json['position_group'] as String?,
+  roleTitle: json['role_title'] as String?,
+);
+
+Map<String, dynamic> _$KpiUserDtoToJson(KpiUserDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'lastname': instance.lastName,
+      'firstname': instance.firstName,
+      'position': instance.position,
+      'position_group': instance.positionGroup,
+      'role_title': instance.roleTitle,
+    };
+
+KpiPeriodDto _$KpiPeriodDtoFromJson(Map<String, dynamic> json) => KpiPeriodDto(
+  id: (json['id'] as num?)?.toInt(),
+  type: json['type'] as String?,
+  activeMonth: (json['active_month'] as num?)?.toInt(),
+  activeYear: (json['active_year'] as num?)?.toInt(),
+  activeQuarter: (json['active_quarter'] as num?)?.toInt(),
+  startDate: json['start_date'] as String?,
+  endDate: json['end_date'] as String?,
+  isActive: json['is_active'] as bool?,
+);
+
+Map<String, dynamic> _$KpiPeriodDtoToJson(KpiPeriodDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'type': instance.type,
+      'active_month': instance.activeMonth,
+      'active_year': instance.activeYear,
+      'active_quarter': instance.activeQuarter,
+      'start_date': instance.startDate,
+      'end_date': instance.endDate,
+      'is_active': instance.isActive,
+    };

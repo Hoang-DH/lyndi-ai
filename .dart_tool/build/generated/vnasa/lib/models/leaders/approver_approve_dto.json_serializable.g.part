@@ -1,0 +1,25 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ApproverApproveDto _$ApproverApproveDtoFromJson(Map<String, dynamic> json) =>
+    ApproverApproveDto(
+      json['success'] as bool,
+      json['message'] as String,
+      (json['total_approved'] as num?)?.toInt(),
+      (json['approved_ids'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList(),
+      json['timestamp'] == null
+          ? null
+          : DateTime.parse(json['timestamp'] as String),
+    );
+
+Map<String, dynamic> _$ApproverApproveDtoToJson(ApproverApproveDto instance) =>
+    <String, dynamic>{
+      'success': instance.success,
+      'message': instance.message,
+      'total_approved': instance.totalApproved,
+      'approved_ids': instance.approvedIds,
+      'timestamp': instance.timestamp?.toIso8601String(),
+    };

@@ -1,0 +1,13 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+NeedSelfEstimationDto _$NeedSelfEstimationDtoFromJson(
+  Map<String, dynamic> json,
+) => NeedSelfEstimationDto(
+  needSelfEstimation: json['need_self_estimation'] as bool,
+);
+
+Map<String, dynamic> _$NeedSelfEstimationDtoToJson(
+  NeedSelfEstimationDto instance,
+) => <String, dynamic>{'need_self_estimation': instance.needSelfEstimation};

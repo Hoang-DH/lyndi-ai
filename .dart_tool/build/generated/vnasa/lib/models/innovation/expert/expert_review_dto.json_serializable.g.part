@@ -1,0 +1,54 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ExpertReviewsDto _$ExpertReviewsDtoFromJson(Map<String, dynamic> json) =>
+    ExpertReviewsDto(
+      data: (json['data'] as List<dynamic>)
+          .map((e) => ExpertReviewDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      total: (json['total'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$ExpertReviewsDtoToJson(ExpertReviewsDto instance) =>
+    <String, dynamic>{'data': instance.data, 'total': instance.total};
+
+ExpertReviewDto _$ExpertReviewDtoFromJson(Map<String, dynamic> json) =>
+    ExpertReviewDto(
+      expertId: (json['expert_id'] as num).toInt(),
+      expertName: json['expert_name'] as String,
+      status: json['status'] as String,
+      dueDate: json['due_date'] as String?,
+      note: json['note'] as String?,
+      positionName: json['position_name'] as String,
+      domainName: json['domain_name'] as String,
+      avatarUrl: json['avatar_url'] as String?,
+      scores: (json['scores'] as List<dynamic>)
+          .map((e) => ExpertScoreDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$ExpertReviewDtoToJson(ExpertReviewDto instance) =>
+    <String, dynamic>{
+      'expert_id': instance.expertId,
+      'expert_name': instance.expertName,
+      'status': instance.status,
+      'due_date': instance.dueDate,
+      'note': instance.note,
+      'position_name': instance.positionName,
+      'domain_name': instance.domainName,
+      'avatar_url': instance.avatarUrl,
+      'scores': instance.scores,
+    };
+
+ExpertScoreDto _$ExpertScoreDtoFromJson(Map<String, dynamic> json) =>
+    ExpertScoreDto(
+      criteriaId: (json['criteria_id'] as num).toInt(),
+      score: (json['score'] as num).toInt(),
+    );
+
+Map<String, dynamic> _$ExpertScoreDtoToJson(ExpertScoreDto instance) =>
+    <String, dynamic>{
+      'criteria_id': instance.criteriaId,
+      'score': instance.score,
+    };

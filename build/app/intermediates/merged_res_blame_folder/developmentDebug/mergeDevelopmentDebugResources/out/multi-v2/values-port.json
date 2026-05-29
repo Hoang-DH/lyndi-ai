@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.example.vnasa.app-mergeDevelopmentDebugResources-43:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "/Users/ric.do/.gradle/caches/8.12/transforms/3dadfc1cfdc8417e0e6433cf3120c789/transformed/appcompat-1.1.0/res/values-port/values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+InnovationExpertsPageDto _$InnovationExpertsPageDtoFromJson(
+  Map<String, dynamic> json,
+) => InnovationExpertsPageDto(
+  content: (json['content'] as List<dynamic>)
+      .map((e) => InnovationExpertsDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  totalPages: (json['total_pages'] as num).toInt(),
+  totalElements: (json['total_elements'] as num).toInt(),
+);
+
+InnovationExpertsDto _$InnovationExpertsDtoFromJson(
+  Map<String, dynamic> json,
+) => InnovationExpertsDto(
+  userId: (json['user_id'] as num).toInt(),
+  imageProfileUrl: json['image_profile_url'] as String?,
+  fullName: json['full_name'] as String,
+  positionName: json['position_name'] as String?,
+  domainName: json['domain_name'] as String?,
+);

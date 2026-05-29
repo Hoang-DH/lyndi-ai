@@ -1,0 +1,23 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+StatisticsByStatusDto _$StatisticsByStatusDtoFromJson(
+  Map<String, dynamic> json,
+) => StatisticsByStatusDto(
+  status: json['status'] as String?,
+  ideaCount: (json['idea_count'] as num?)?.toInt(),
+  solutionCount: (json['solution_count'] as num?)?.toInt(),
+  innovationCount: (json['innovation_count'] as num?)?.toInt(),
+  total: (json['total'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$StatisticsByStatusDtoToJson(
+  StatisticsByStatusDto instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'idea_count': instance.ideaCount,
+  'solution_count': instance.solutionCount,
+  'innovation_count': instance.innovationCount,
+  'total': instance.total,
+};

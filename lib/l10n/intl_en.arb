@@ -1,0 +1,7 @@
+{
+  "hello_world": "Hello World",
+  "login": "Login",
+  "home_page": "Home Page",
+  "server_error": "Something went wrong",
+  "no_data": "No data"
+}

@@ -1,0 +1,87 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+TargetMetricSummaryChartDto _$TargetMetricSummaryChartDtoFromJson(
+  Map<String, dynamic> json,
+) => TargetMetricSummaryChartDto(
+  json['metric_id'] as String,
+  json['metric_parent_name'] as String,
+  json['unit'] as String?,
+  (json['assigned_departments'] as List<dynamic>)
+      .map(
+        (e) => TargetMetricAssignedDepartmentDto.fromJson(
+          e as Map<String, dynamic>,
+        ),
+      )
+      .toList(),
+  (json['metrics'] as List<dynamic>)
+      .map(
+        (e) => TargetMetricSummaryMetricDto.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+);
+
+Map<String, dynamic> _$TargetMetricSummaryChartDtoToJson(
+  TargetMetricSummaryChartDto instance,
+) => <String, dynamic>{
+  'metric_id': instance.metricId,
+  'metric_parent_name': instance.metricParentName,
+  'unit': instance.unit,
+  'assigned_departments': instance.assignedDepartments
+      .map((e) => e.toJson())
+      .toList(),
+  'metrics': instance.metrics.map((e) => e.toJson()).toList(),
+};
+
+TargetMetricAssignedDepartmentDto _$TargetMetricAssignedDepartmentDtoFromJson(
+  Map<String, dynamic> json,
+) => TargetMetricAssignedDepartmentDto(
+  TargetMetricDepartmentDto.fromJson(
+    json['department'] as Map<String, dynamic>,
+  ),
+);
+
+Map<String, dynamic> _$TargetMetricAssignedDepartmentDtoToJson(
+  TargetMetricAssignedDepartmentDto instance,
+) => <String, dynamic>{'department': instance.department.toJson()};
+
+TargetMetricDepartmentDto _$TargetMetricDepartmentDtoFromJson(
+  Map<String, dynamic> json,
+) => TargetMetricDepartmentDto(
+  (json['id'] as num).toInt(),
+  json['name'] as String,
+  (json['level'] as num?)?.toInt(),
+  json['owner_unit'] as String?,
+);
+
+Map<String, dynamic> _$TargetMetricDepartmentDtoToJson(
+  TargetMetricDepartmentDto instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'level': instance.level,
+  'owner_unit': instance.ownerUnit,
+};
+
+TargetMetricSummaryMetricDto _$TargetMetricSummaryMetricDtoFromJson(
+  Map<String, dynamic> json,
+) => TargetMetricSummaryMetricDto(
+  (json['id'] as num).toInt(),
+  json['name'] as String,
+  (json['target_value'] as num?)?.toDouble(),
+  (json['actual_value'] as num?)?.toDouble(),
+  (json['final_score'] as num?)?.toDouble(),
+  json['month_label'] as String?,
+);
+
+Map<String, dynamic> _$TargetMetricSummaryMetricDtoToJson(
+  TargetMetricSummaryMetricDto instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'target_value': instance.targetValue,
+  'actual_value': instance.actualValue,
+  'final_score': instance.finalScore,
+  'month_label': instance.monthLabel,
+};

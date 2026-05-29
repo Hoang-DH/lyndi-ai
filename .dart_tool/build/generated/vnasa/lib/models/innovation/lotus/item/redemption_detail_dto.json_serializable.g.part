@@ -1,0 +1,69 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+RedemptionDetailDto _$RedemptionDetailDtoFromJson(Map<String, dynamic> json) =>
+    RedemptionDetailDto(
+      redemptionId: (json['redemption_id'] as num?)?.toInt(),
+      status: $enumDecodeNullable(
+        _$LotusRedemptionStatusEnumMap,
+        json['status'],
+        unknownValue: LotusRedemptionStatus.unknown,
+      ),
+      statusLabel: json['status_label'] as String?,
+      catalogItemId: (json['catalog_item_id'] as num?)?.toInt(),
+      itemCode: json['item_code'] as String?,
+      name: json['name'] as String?,
+      shortDescription: json['short_description'] as String?,
+      imageUrl: json['image_url'] as String?,
+      warehouseId: (json['warehouse_id'] as num?)?.toInt(),
+      warehouseName: json['warehouse_name'] as String?,
+      supportUserDisplayName: json['support_user_display_name'] as String?,
+      supportUserJobTitle: json['support_user_job_title'] as String?,
+      redemptionCode: json['redemption_code'] as String?,
+      quantity: (json['quantity'] as num?)?.toInt(),
+      pointPrice: (json['point_price'] as num?)?.toInt(),
+      totalPoints: (json['total_points'] as num?)?.toInt(),
+      createdAt: json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String),
+      handoffCompletedAt: json['handoff_completed_at'] == null
+          ? null
+          : DateTime.parse(json['handoff_completed_at'] as String),
+      canRecall: json['can_recall'] as bool?,
+      canShowQr: json['can_show_qr'] as bool?,
+      pickupInstructions: json['pickup_instructions'] as String?,
+    );
+
+Map<String, dynamic> _$RedemptionDetailDtoToJson(
+  RedemptionDetailDto instance,
+) => <String, dynamic>{
+  'redemption_id': instance.redemptionId,
+  'status': _$LotusRedemptionStatusEnumMap[instance.status],
+  'status_label': instance.statusLabel,
+  'catalog_item_id': instance.catalogItemId,
+  'item_code': instance.itemCode,
+  'name': instance.name,
+  'short_description': instance.shortDescription,
+  'image_url': instance.imageUrl,
+  'warehouse_id': instance.warehouseId,
+  'warehouse_name': instance.warehouseName,
+  'support_user_display_name': instance.supportUserDisplayName,
+  'support_user_job_title': instance.supportUserJobTitle,
+  'redemption_code': instance.redemptionCode,
+  'quantity': instance.quantity,
+  'point_price': instance.pointPrice,
+  'total_points': instance.totalPoints,
+  'created_at': instance.createdAt?.toIso8601String(),
+  'handoff_completed_at': instance.handoffCompletedAt?.toIso8601String(),
+  'can_recall': instance.canRecall,
+  'can_show_qr': instance.canShowQr,
+  'pickup_instructions': instance.pickupInstructions,
+};
+
+const _$LotusRedemptionStatusEnumMap = {
+  LotusRedemptionStatus.pendingHandoff: 'PENDING_HANDOFF',
+  LotusRedemptionStatus.completed: 'COMPLETED',
+  LotusRedemptionStatus.cancelled: 'CANCELLED',
+  LotusRedemptionStatus.unknown: 'unknown',
+};

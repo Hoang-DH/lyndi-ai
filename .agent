@@ -1,0 +1,32 @@
+# Antigravity Agent Configuration for VNASA Flutter
+
+project:
+  name: VNASA Flutter
+  description: Mobile application for Vietnam Airlines Super Application built on Flutter.
+  stack:
+    - Flutter (Dart SDK ^3.9.2)
+    - State Management: flutter_bloc (BLoC/Cubit)
+    - HTTP Client: dio
+    - DI: get_it
+    - Serialization: freezed & json_serializable
+    - Localization: flutter_intl (intl)
+    - Assets: flutter_gen_runner
+
+conventions:
+  rules_directory: .continue/rules
+  prompts_directory: .continue/prompts
+  memory_directory: memory # Optional memory directory for engineering decisions
+
+guidelines:
+  - "Before modifying code, read existing files in the same layer/module to match patterns."
+  - "Always keep UI widgets thin. Delegate business logic and state management to Cubits/Blocs."
+  - "Always extension-inject constraints for sizes (e.g. .w, .h, .sp, .r via ScreenUtil) and use Gap instead of SizedBox."
+  - "Always normalize errors to AppErrorDto and propagate through error states to the UI."
+  - "Always resolve dependencies via GetIt at composition roots (not in build/widget methods)."
+  - "Always run `dart format .` and `flutter analyze` after modifications."
+  - "Always run `flutter pub run build_runner build --delete-conflicting-outputs` after editing Freezed/JsonSerializable files."
+
+forbidden_actions:
+  - "Never hardcode API keys, credentials, tokens, or environment secrets in the repository."
+  - "Never bypass Cubit layers for API calls directly inside Pages or Widgets."
+  - "Never push changes or create git commits unless explicitly asked by the user."

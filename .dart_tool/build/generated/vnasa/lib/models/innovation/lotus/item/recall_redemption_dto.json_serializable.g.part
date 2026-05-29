@@ -1,0 +1,20 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+RecallRedemptionDto _$RecallRedemptionDtoFromJson(Map<String, dynamic> json) =>
+    RecallRedemptionDto(
+      message: json['message'] as String?,
+      refundedPoints: (json['refunded_points'] as num?)?.toInt(),
+      balanceAfter: (json['balance_after'] as num?)?.toInt(),
+      creditLogId: (json['credit_log_id'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$RecallRedemptionDtoToJson(
+  RecallRedemptionDto instance,
+) => <String, dynamic>{
+  'message': instance.message,
+  'refunded_points': instance.refundedPoints,
+  'balance_after': instance.balanceAfter,
+  'credit_log_id': instance.creditLogId,
+};

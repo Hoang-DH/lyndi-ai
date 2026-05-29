@@ -1,0 +1,114 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+KpiMetricDto _$KpiMetricDtoFromJson(Map<String, dynamic> json) => KpiMetricDto(
+  id: (json['id'] as num).toInt(),
+  qualityMetricRelationId: (json['quality_metric_relation_id'] as num).toInt(),
+  name: json['name'] as String?,
+  group: json['group'] as String?,
+  order: (json['order'] as num?)?.toInt(),
+  unit: json['unit'] as String?,
+  registeredValue: json['registered_value'] as num?,
+  actualValue: json['actual_value'] as num?,
+  registeredValueLabel: json['registered_value_label'] as String?,
+  actualValueLabel: json['actual_value_label'] as String?,
+  subcategory: json['subcategory'] as String?,
+  distributionType: json['distribution_type'] as String?,
+  weight: (json['weight'] as num?)?.toDouble(),
+  canSelfEstimate: json['can_self_estimate'] as bool?,
+  rawFrequency: json['raw_frequency'] as String?,
+  output: json['output'] as String?,
+  calculatingMethod: json['calculating_method'] as String?,
+  aspect: json['aspect'] as String?,
+  formula: json['formula'] as String?,
+  settings: (json['settings'] as List<dynamic>?)
+      ?.map((e) => KpiMetricSettingDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  finalScore: json['final_score'] as num?,
+  calculatedScore: json['calculated_score'] as num?,
+  auditLogs: (json['audit_logs'] as List<dynamic>?)
+      ?.map((e) => KpiAuditLogDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  params: json['params'] == null
+      ? null
+      : KpiMetricParamsDto.fromJson(json['params'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$KpiMetricDtoToJson(KpiMetricDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'quality_metric_relation_id': instance.qualityMetricRelationId,
+      'name': instance.name,
+      'group': instance.group,
+      'order': instance.order,
+      'unit': instance.unit,
+      'registered_value': instance.registeredValue,
+      'actual_value': instance.actualValue,
+      'registered_value_label': instance.registeredValueLabel,
+      'actual_value_label': instance.actualValueLabel,
+      'subcategory': instance.subcategory,
+      'distribution_type': instance.distributionType,
+      'weight': instance.weight,
+      'can_self_estimate': instance.canSelfEstimate,
+      'raw_frequency': instance.rawFrequency,
+      'output': instance.output,
+      'calculating_method': instance.calculatingMethod,
+      'aspect': instance.aspect,
+      'formula': instance.formula,
+      'settings': instance.settings?.map((e) => e.toJson()).toList(),
+      'final_score': instance.finalScore,
+      'calculated_score': instance.calculatedScore,
+      'audit_logs': instance.auditLogs?.map((e) => e.toJson()).toList(),
+      'params': instance.params?.toJson(),
+    };
+
+KpiMetricParamsDto _$KpiMetricParamsDtoFromJson(Map<String, dynamic> json) =>
+    KpiMetricParamsDto(
+      max: (json['max'] as num?)?.toInt(),
+      min: (json['min'] as num?)?.toInt(),
+      type: json['type'] as String?,
+      description: (json['description'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as String),
+      ),
+      scoreBandName: json['score_band_name'] as String?,
+      availableValues: (json['available_values'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList(),
+      scoreBandDescription:
+          (json['score_band_description'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(
+              k,
+              ScoreBandDescriptionDto.fromJson(e as Map<String, dynamic>),
+            ),
+          ),
+    );
+
+Map<String, dynamic> _$KpiMetricParamsDtoToJson(KpiMetricParamsDto instance) =>
+    <String, dynamic>{
+      'max': instance.max,
+      'min': instance.min,
+      'type': instance.type,
+      'description': instance.description,
+      'score_band_name': instance.scoreBandName,
+      'available_values': instance.availableValues,
+      'score_band_description': instance.scoreBandDescription?.map(
+        (k, e) => MapEntry(k, e.toJson()),
+      ),
+    };
+
+ScoreBandDescriptionDto _$ScoreBandDescriptionDtoFromJson(
+  Map<String, dynamic> json,
+) => ScoreBandDescriptionDto(
+  max: json['max'] as num?,
+  min: json['min'] as num?,
+  description: json['description'] as String?,
+);
+
+Map<String, dynamic> _$ScoreBandDescriptionDtoToJson(
+  ScoreBandDescriptionDto instance,
+) => <String, dynamic>{
+  'max': instance.max,
+  'min': instance.min,
+  'description': instance.description,
+};

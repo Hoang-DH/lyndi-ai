@@ -1,0 +1,25 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+AttachmentInnovationDto _$AttachmentInnovationDtoFromJson(
+  Map<String, dynamic> json,
+) => AttachmentInnovationDto(
+  id: (json['id'] as num?)?.toInt(),
+  name: json['name'] as String?,
+  type: json['type'] as String?,
+  format: json['format'] as String?,
+  objectKeyId: json['objectKeyId'] as String?,
+  url: json['url'] as String?,
+);
+
+Map<String, dynamic> _$AttachmentInnovationDtoToJson(
+  AttachmentInnovationDto instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'type': instance.type,
+  'format': instance.format,
+  'objectKeyId': instance.objectKeyId,
+  'url': instance.url,
+};

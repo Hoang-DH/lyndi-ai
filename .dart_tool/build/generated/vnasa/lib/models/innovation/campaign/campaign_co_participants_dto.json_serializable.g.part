@@ -1,0 +1,84 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CampaignCoParticipantsDto _$CampaignCoParticipantsDtoFromJson(
+  Map<String, dynamic> json,
+) => CampaignCoParticipantsDto(
+  content: (json['content'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            CampaignCoParticipantsContent.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+  pageable: json['pageable'] == null
+      ? null
+      : CampaignPageable.fromJson(json['pageable'] as Map<String, dynamic>),
+  totalPages: (json['total_pages'] as num?)?.toInt(),
+  totalElements: (json['total_elements'] as num?)?.toInt(),
+  last: json['last'] as bool?,
+  size: (json['size'] as num?)?.toInt(),
+  number: (json['number'] as num?)?.toInt(),
+  sort: json['sort'] == null
+      ? null
+      : CampaignSort.fromJson(json['sort'] as Map<String, dynamic>),
+  numberOfElements: (json['number_of_elements'] as num?)?.toInt(),
+  first: json['first'] as bool?,
+  empty: json['empty'] as bool?,
+);
+
+Map<String, dynamic> _$CampaignCoParticipantsDtoToJson(
+  CampaignCoParticipantsDto instance,
+) => <String, dynamic>{
+  'content': instance.content,
+  'pageable': instance.pageable,
+  'total_pages': instance.totalPages,
+  'total_elements': instance.totalElements,
+  'last': instance.last,
+  'size': instance.size,
+  'number': instance.number,
+  'sort': instance.sort,
+  'number_of_elements': instance.numberOfElements,
+  'first': instance.first,
+  'empty': instance.empty,
+};
+
+CampaignCoParticipantsContent _$CampaignCoParticipantsContentFromJson(
+  Map<String, dynamic> json,
+) => CampaignCoParticipantsContent(
+  userId: (json['user_id'] as num?)?.toInt(),
+  fullName: json['full_name'] as String?,
+  avatarUrl: json['avatar_url'],
+  position: json['position'] as String?,
+);
+
+Map<String, dynamic> _$CampaignCoParticipantsContentToJson(
+  CampaignCoParticipantsContent instance,
+) => <String, dynamic>{
+  'user_id': instance.userId,
+  'full_name': instance.fullName,
+  'avatar_url': instance.avatarUrl,
+  'position': instance.position,
+};
+
+CampaignPageable _$CampaignPageableFromJson(Map<String, dynamic> json) =>
+    CampaignPageable(
+      pageNumber: (json['page_number'] as num?)?.toInt(),
+      pageSize: (json['page_size'] as num?)?.toInt(),
+      sort: json['sort'] == null
+          ? null
+          : CampaignSort.fromJson(json['sort'] as Map<String, dynamic>),
+      offset: (json['offset'] as num?)?.toInt(),
+      paged: json['paged'] as bool?,
+      unpaged: json['unpaged'] as bool?,
+    );
+
+Map<String, dynamic> _$CampaignPageableToJson(CampaignPageable instance) =>
+    <String, dynamic>{
+      'page_number': instance.pageNumber,
+      'page_size': instance.pageSize,
+      'sort': instance.sort,
+      'offset': instance.offset,
+      'paged': instance.paged,
+      'unpaged': instance.unpaged,
+    };

@@ -1,0 +1,26 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+KpiDetailDto _$KpiDetailDtoFromJson(Map<String, dynamic> json) => KpiDetailDto(
+  json['title'] as String,
+  (json['target_percent'] as num).toInt(),
+  (json['current_percent'] as num).toInt(),
+  (json['max_percent'] as num).toInt(),
+  json['subtitle'] as String,
+  (json['sub_title_value'] as num).toInt(),
+  (json['sub_title_max_value'] as num).toInt(),
+  json['is_sub_title_percent'] as bool,
+);
+
+Map<String, dynamic> _$KpiDetailDtoToJson(KpiDetailDto instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'target_percent': instance.targetPercent,
+      'current_percent': instance.currentPercent,
+      'max_percent': instance.maxPercent,
+      'subtitle': instance.subtitle,
+      'is_sub_title_percent': instance.isSubTitlePercent,
+      'sub_title_value': instance.subtitleValue,
+      'sub_title_max_value': instance.subtitleMaxValue,
+    };

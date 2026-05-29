@@ -1,0 +1,41 @@
+# VNASA Flutter — workspace Continue config
+# Hướng dẫn team: .continue/HUONG-DAN-AI-COWORK.md
+# Docs: https://docs.continue.dev/reference
+name: VNASA Flutter
+version: 1.0.0
+schema: v1
+
+# Rules in .continue/rules/ are loaded automatically (lexicographic order).
+# Inline rules below apply to every chat/agent/edit in this workspace.
+rules:
+  - Trả lời bằng cùng ngôn ngữ người dùng dùng (tiếng Việt hoặc tiếng Anh).
+  - Ưu tiên thay đổi nhỏ, đúng phạm vi; không refactor hoặc đổi file không liên quan.
+  - Không commit, push, hoặc sửa git config trừ khi người dùng yêu cầu rõ ràng.
+  - Không hardcode secret (.env, API key, password) trong code hoặc config commit.
+  - Sau khi sửa Dart, nhắc chạy `dart format .` và `flutter analyze` trước khi commit.
+  - Sau khi sửa model Freezed/JsonSerializable, nhắc chạy `flutter pub run build_runner build --delete-conflicting-outputs`.
+
+context:
+  - name: codebase
+  - name: diff
+  - name: terminal
+  - name: problems
+  - name: folder
+
+prompts:
+  - uses: file://.continue/prompts/review-flutter.md
+  - name: add-screen
+    description: Thêm feature screen mới theo đúng pattern BLoC/Cubit + GetIt
+    prompt: |
+      Thêm feature screen mới cho module đang làm:
+      1. Freezed DTO model với fromJson (nếu cần nhận/gửi data)
+      2. ApiService method kế thừa BaseApiService (nếu cần gọi HTTP)
+      3. Cubit với Freezed states (initial/loading/success/error)
+      4. Page widget với BlocProvider + BlocConsumer tách biệt cấu trúc _View
+      5. Đăng ký dependencies trong GetIt (service: singleton, cubit: factory)
+      6. Thêm route và đăng ký vào MainNavigator / AuthenticationNavigator
+      7. Khai báo i18n keys trong các file l10n/*.arb
+      Khớp style file lân cận; không đổi màn hình hiện có trừ khi được yêu cầu.
+
+  - uses: file://.continue/prompts/memory.md
+  - uses: file://.continue/prompts/memory-fill.md

@@ -1,0 +1,56 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CommentDto _$CommentDtoFromJson(Map<String, dynamic> json) => CommentDto(
+  id: (json['id'] as num).toInt(),
+  attachments: (json['attachments'] as List<dynamic>?)
+      ?.map((e) => AttachmentDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  commentCount: (json['comment_count'] as num?)?.toInt(),
+  upvoteCount: (json['upvote_count'] as num?)?.toInt(),
+  downvoteCount: (json['downvote_count'] as num?)?.toInt(),
+  createdAt: json['created_at'] as String?,
+  updatedAt: json['updated_at'] as String?,
+  body: json['body'] as String?,
+  canUpdateComment: json['can_update_comment'] as bool?,
+  canDeleteComment: json['can_delete_comment'] as bool?,
+  isEdited: json['is_edited'] as bool?,
+  vote: json['vote'] == null
+      ? null
+      : VoteDto.fromJson(json['vote'] as Map<String, dynamic>),
+  author: json['author'] == null
+      ? null
+      : CommentAuthorDto.fromJson(json['author'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$CommentDtoToJson(CommentDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'attachments': instance.attachments,
+      'comment_count': instance.commentCount,
+      'upvote_count': instance.upvoteCount,
+      'downvote_count': instance.downvoteCount,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
+      'body': instance.body,
+      'can_update_comment': instance.canUpdateComment,
+      'can_delete_comment': instance.canDeleteComment,
+      'vote': instance.vote,
+      'is_edited': instance.isEdited,
+      'author': instance.author,
+    };
+
+CommentAuthorDto _$CommentAuthorDtoFromJson(Map<String, dynamic> json) =>
+    CommentAuthorDto(
+      email: json['email'] as String,
+      firstName: json['first_name'] as String,
+      lastName: json['last_name'] as String,
+    );
+
+Map<String, dynamic> _$CommentAuthorDtoToJson(CommentAuthorDto instance) =>
+    <String, dynamic>{
+      'email': instance.email,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+    };

@@ -1,0 +1,15 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+VoteDto _$VoteDtoFromJson(Map<String, dynamic> json) => VoteDto(
+  targetType: json['target_type'] as String,
+  targetId: (json['target_id'] as num).toInt(),
+  value: (json['value'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$VoteDtoToJson(VoteDto instance) => <String, dynamic>{
+  'target_type': instance.targetType,
+  'target_id': instance.targetId,
+  'value': instance.value,
+};

@@ -1,0 +1,49 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+BadgesDto _$BadgesDtoFromJson(Map<String, dynamic> json) => BadgesDto(
+  ownedBadgeIds: (json['owned_badge_ids'] as List<dynamic>?)
+      ?.map((e) => (e as num).toInt())
+      .toList(),
+  existBadges: json['exist_badges'] == null
+      ? null
+      : ExistBadges.fromJson(json['exist_badges'] as Map<String, dynamic>),
+);
+
+Map<String, dynamic> _$BadgesDtoToJson(BadgesDto instance) => <String, dynamic>{
+  'owned_badge_ids': instance.ownedBadgeIds,
+  'exist_badges': instance.existBadges,
+};
+
+ExistBadges _$ExistBadgesFromJson(Map<String, dynamic> json) => ExistBadges(
+  total: (json['total'] as num?)?.toInt(),
+  data: (json['data'] as List<dynamic>?)
+      ?.map((e) => Badges.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$ExistBadgesToJson(ExistBadges instance) =>
+    <String, dynamic>{'total': instance.total, 'data': instance.data};
+
+Badges _$BadgesFromJson(Map<String, dynamic> json) => Badges(
+  id: (json['id'] as num?)?.toInt(),
+  badgeName: json['badge_name'] as String?,
+  description: json['description'] as String?,
+  imageUrl: json['image_url'] as String?,
+  criteriaType: json['criteria_type'] as String?,
+  criteriaValue: (json['criteria_value'] as num?)?.toInt(),
+  xpBonus: (json['xp_bonus'] as num?)?.toInt(),
+  rarity: json['rarity'] as String?,
+);
+
+Map<String, dynamic> _$BadgesToJson(Badges instance) => <String, dynamic>{
+  'id': instance.id,
+  'badge_name': instance.badgeName,
+  'description': instance.description,
+  'image_url': instance.imageUrl,
+  'criteria_type': instance.criteriaType,
+  'criteria_value': instance.criteriaValue,
+  'xp_bonus': instance.xpBonus,
+  'rarity': instance.rarity,
+};

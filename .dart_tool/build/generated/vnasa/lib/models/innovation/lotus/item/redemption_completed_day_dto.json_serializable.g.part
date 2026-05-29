@@ -1,0 +1,19 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+RedemptionCompletedDayDto _$RedemptionCompletedDayDtoFromJson(
+  Map<String, dynamic> json,
+) => RedemptionCompletedDayDto(
+  day: json['day'] == null ? null : DateTime.parse(json['day'] as String),
+  rows: (json['rows'] as List<dynamic>?)
+      ?.map((e) => RedemptionHistoryRowDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
+
+Map<String, dynamic> _$RedemptionCompletedDayDtoToJson(
+  RedemptionCompletedDayDto instance,
+) => <String, dynamic>{
+  'day': instance.day?.toIso8601String(),
+  'rows': instance.rows,
+};

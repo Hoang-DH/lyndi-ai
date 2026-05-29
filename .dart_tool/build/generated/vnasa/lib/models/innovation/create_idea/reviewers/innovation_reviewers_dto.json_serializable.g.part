@@ -1,0 +1,43 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+InnovationReviewersDto _$InnovationReviewersDtoFromJson(
+  Map<String, dynamic> json,
+) => InnovationReviewersDto(
+  data: (json['data'] as List<dynamic>?)
+      ?.map((e) => InnovationReviewerDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  totalPages: (json['total_pages'] as num?)?.toInt(),
+  totalRecords: (json['total_records'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$InnovationReviewersDtoToJson(
+  InnovationReviewersDto instance,
+) => <String, dynamic>{
+  'data': instance.data,
+  'total_pages': instance.totalPages,
+  'total_records': instance.totalRecords,
+};
+
+InnovationReviewerDto _$InnovationReviewerDtoFromJson(
+  Map<String, dynamic> json,
+) => InnovationReviewerDto(
+  id: (json['id'] as num?)?.toInt(),
+  lastname: json['lastname'] as String?,
+  firstname: json['firstname'] as String?,
+  position: json['position'] as String?,
+  positionGroup: json['position_group'] as String?,
+  roleTitle: json['role_title'] as String?,
+);
+
+Map<String, dynamic> _$InnovationReviewerDtoToJson(
+  InnovationReviewerDto instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'lastname': instance.lastname,
+  'firstname': instance.firstname,
+  'position': instance.position,
+  'position_group': instance.positionGroup,
+  'role_title': instance.roleTitle,
+};

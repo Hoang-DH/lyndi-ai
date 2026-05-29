@@ -1,0 +1,44 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+SendPointRequestDto _$SendPointRequestDtoFromJson(Map<String, dynamic> json) =>
+    SendPointRequestDto(
+      receiverId: (json['receiver_id'] as num).toInt(),
+      points: (json['points'] as num).toInt(),
+      reason: json['reason'] as String?,
+    );
+
+Map<String, dynamic> _$SendPointRequestDtoToJson(
+  SendPointRequestDto instance,
+) => <String, dynamic>{
+  'receiver_id': instance.receiverId,
+  'points': instance.points,
+  'reason': instance.reason,
+};
+
+SendPointResponseDto _$SendPointResponseDtoFromJson(
+  Map<String, dynamic> json,
+) => SendPointResponseDto(
+  transactionCode: json['transaction_code'] as String?,
+  completedAt: json['completed_at'] == null
+      ? null
+      : DateTime.parse(json['completed_at'] as String),
+  points: (json['points'] as num?)?.toInt(),
+  receiverUserId: (json['receiver_user_id'] as num?)?.toInt(),
+  receiverDisplayName: json['receiver_display_name'] as String?,
+  receiverEmployeeCode: json['receiver_employee_code'] as String?,
+  message: json['message'] as String?,
+);
+
+Map<String, dynamic> _$SendPointResponseDtoToJson(
+  SendPointResponseDto instance,
+) => <String, dynamic>{
+  'transaction_code': instance.transactionCode,
+  'completed_at': instance.completedAt?.toIso8601String(),
+  'points': instance.points,
+  'receiver_user_id': instance.receiverUserId,
+  'receiver_display_name': instance.receiverDisplayName,
+  'receiver_employee_code': instance.receiverEmployeeCode,
+  'message': instance.message,
+};

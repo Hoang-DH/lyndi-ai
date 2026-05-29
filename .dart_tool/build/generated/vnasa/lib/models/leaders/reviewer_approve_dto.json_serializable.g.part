@@ -1,0 +1,9 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ReviewerApproveDto _$ReviewerApproveDtoFromJson(Map<String, dynamic> json) =>
+    ReviewerApproveDto(json['success'] as bool, json['message'] as String);
+
+Map<String, dynamic> _$ReviewerApproveDtoToJson(ReviewerApproveDto instance) =>
+    <String, dynamic>{'success': instance.success, 'message': instance.message};

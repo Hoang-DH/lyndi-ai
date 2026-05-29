@@ -1,0 +1,11 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+InnovationSubmitToApproverDto _$InnovationSubmitToApproverDtoFromJson(
+  Map<String, dynamic> json,
+) => InnovationSubmitToApproverDto(
+  ideaId: (json['idea_id'] as num?)?.toInt(),
+  solutionId: (json['solution_id'] as num?)?.toInt(),
+  approverId: (json['approver_id'] as num).toInt(),
+);

@@ -1,0 +1,21 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+RedemptionPendingListDto _$RedemptionPendingListDtoFromJson(
+  Map<String, dynamic> json,
+) => RedemptionPendingListDto(
+  items: (json['items'] as List<dynamic>?)
+      ?.map((e) => RedemptionPendingRowDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  totalPages: (json['total_pages'] as num?)?.toInt(),
+  totalRecords: (json['total_records'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$RedemptionPendingListDtoToJson(
+  RedemptionPendingListDto instance,
+) => <String, dynamic>{
+  'items': instance.items,
+  'total_pages': instance.totalPages,
+  'total_records': instance.totalRecords,
+};

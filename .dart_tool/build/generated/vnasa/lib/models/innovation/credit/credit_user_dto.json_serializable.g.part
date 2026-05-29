@@ -1,0 +1,18 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CreditUser _$CreditUserFromJson(Map<String, dynamic> json) => CreditUser(
+  userId: (json['user_id'] as num?)?.toInt(),
+  goldenLotusPoints: (json['golden_lotus_points'] as num?)?.toInt(),
+  createdAt: DateTime.parse(json['created_at'] as String),
+  updatedAt: DateTime.parse(json['updated_at'] as String),
+);
+
+Map<String, dynamic> _$CreditUserToJson(CreditUser instance) =>
+    <String, dynamic>{
+      'user_id': instance.userId,
+      'golden_lotus_points': instance.goldenLotusPoints,
+      'created_at': instance.createdAt.toIso8601String(),
+      'updated_at': instance.updatedAt.toIso8601String(),
+    };

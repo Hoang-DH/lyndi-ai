@@ -1,0 +1,23 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+RedemptionCompletedListDto _$RedemptionCompletedListDtoFromJson(
+  Map<String, dynamic> json,
+) => RedemptionCompletedListDto(
+  days: (json['days'] as List<dynamic>?)
+      ?.map(
+        (e) => RedemptionCompletedDayDto.fromJson(e as Map<String, dynamic>),
+      )
+      .toList(),
+  totalPages: (json['total_pages'] as num?)?.toInt(),
+  totalRecords: (json['total_records'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$RedemptionCompletedListDtoToJson(
+  RedemptionCompletedListDto instance,
+) => <String, dynamic>{
+  'days': instance.days,
+  'total_pages': instance.totalPages,
+  'total_records': instance.totalRecords,
+};

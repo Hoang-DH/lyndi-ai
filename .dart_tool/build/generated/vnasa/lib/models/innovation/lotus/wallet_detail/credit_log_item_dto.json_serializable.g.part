@@ -1,0 +1,63 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CreditLogItemDto _$CreditLogItemDtoFromJson(Map<String, dynamic> json) =>
+    CreditLogItemDto(
+      id: (json['id'] as num?)?.toInt(),
+      walletId: (json['wallet_id'] as num?)?.toInt(),
+      transactionCode: json['transaction_code'] as String?,
+      points: (json['points'] as num?)?.toInt(),
+      balanceAfter: (json['balance_after'] as num?)?.toInt(),
+      reason: json['reason'] as String?,
+      actor: json['actor'] as String?,
+      transactionType: $enumDecodeNullable(
+        _$LotusTransactionTypeEnumMap,
+        json['transaction_type'],
+        unknownValue: LotusTransactionType.unknown,
+      ),
+      status: $enumDecodeNullable(
+        _$LotusTransactionStatusEnumMap,
+        json['status'],
+        unknownValue: LotusTransactionStatus.unknown,
+      ),
+      createdAt: json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String),
+    );
+
+Map<String, dynamic> _$CreditLogItemDtoToJson(
+  CreditLogItemDto instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'wallet_id': instance.walletId,
+  'transaction_code': instance.transactionCode,
+  'points': instance.points,
+  'balance_after': instance.balanceAfter,
+  'reason': instance.reason,
+  'actor': instance.actor,
+  'transaction_type': _$LotusTransactionTypeEnumMap[instance.transactionType],
+  'status': _$LotusTransactionStatusEnumMap[instance.status],
+  'created_at': instance.createdAt?.toIso8601String(),
+};
+
+const _$LotusTransactionTypeEnumMap = {
+  LotusTransactionType.exchange: 'EXCHANGE',
+  LotusTransactionType.reward: 'REWARD',
+  LotusTransactionType.rewardSolution: 'REWARD_SOLUTION',
+  LotusTransactionType.rewardInnovation: 'REWARD_INNOVATION',
+  LotusTransactionType.giftSend: 'GIFT_SEND',
+  LotusTransactionType.giftReceive: 'GIFT_RECEIVE',
+  LotusTransactionType.redemptionRefund: 'REDEMPTION_REFUND',
+  LotusTransactionType.hotRewardFromFund: 'HOT_REWARD_FROM_FUND',
+  LotusTransactionType.fundManualAllocationCredit:
+      'FUND_MANUAL_ALLOCATION_CREDIT',
+  LotusTransactionType.unknown: 'unknown',
+};
+
+const _$LotusTransactionStatusEnumMap = {
+  LotusTransactionStatus.pending: 'PENDING',
+  LotusTransactionStatus.completed: 'COMPLETED',
+  LotusTransactionStatus.failed: 'FAILED',
+  LotusTransactionStatus.unknown: 'unknown',
+};

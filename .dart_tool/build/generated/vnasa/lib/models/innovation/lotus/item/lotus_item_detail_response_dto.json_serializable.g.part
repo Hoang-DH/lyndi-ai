@@ -1,0 +1,29 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+LotusItemDetailResponseDto _$LotusItemDetailResponseDtoFromJson(
+  Map<String, dynamic> json,
+) => LotusItemDetailResponseDto(
+  item: json['item'] == null
+      ? null
+      : LotusItemDetailDto.fromJson(json['item'] as Map<String, dynamic>),
+  userBalance: (json['user_balance'] as num?)?.toInt(),
+  maxQuantityByStock: (json['max_quantity_by_stock'] as num?)?.toInt(),
+  maxQuantityByBalance: (json['max_quantity_by_balance'] as num?)?.toInt(),
+  maxRedeemableQuantity: (json['max_redeemable_quantity'] as num?)?.toInt(),
+  outOfStock: json['out_of_stock'] as bool?,
+  insufficientBalanceForOne: json['insufficient_balance_for_one'] as bool?,
+);
+
+Map<String, dynamic> _$LotusItemDetailResponseDtoToJson(
+  LotusItemDetailResponseDto instance,
+) => <String, dynamic>{
+  'item': instance.item,
+  'user_balance': instance.userBalance,
+  'max_quantity_by_stock': instance.maxQuantityByStock,
+  'max_quantity_by_balance': instance.maxQuantityByBalance,
+  'max_redeemable_quantity': instance.maxRedeemableQuantity,
+  'out_of_stock': instance.outOfStock,
+  'insufficient_balance_for_one': instance.insufficientBalanceForOne,
+};

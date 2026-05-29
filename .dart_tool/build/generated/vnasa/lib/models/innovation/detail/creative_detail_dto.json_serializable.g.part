@@ -1,0 +1,289 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CreativeDetailDto _$CreativeDetailDtoFromJson(Map<String, dynamic> json) =>
+    CreativeDetailDto(
+      id: (json['id'] as num).toInt(),
+      ownerId: (json['owner_id'] as num).toInt(),
+      ownerName: json['owner_name'] as String,
+      approverId: (json['approver_id'] as num?)?.toInt(),
+      reviewerId: (json['reviewer_id'] as num?)?.toInt(),
+      departmentHeadId: (json['department_head_id'] as num?)?.toInt(),
+      applyLevelId: (json['apply_level_id'] as num).toInt(),
+      applyLevelName: json['apply_level_name'] as String,
+      domainIds: (json['domain_ids'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+      domainNames: (json['domain_names'] as List<dynamic>)
+          .map((e) => e as String)
+          .toList(),
+      coAuthors: (json['co_authors'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                CreativeDetailCoAuthorDto.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
+      closeComment: json['close_comment'] as String?,
+      status: ProcessStatus.fromString(json['status'] as String?),
+      title: json['title'] as String,
+      description: json['description'] as String?,
+      summary: json['summary'] as String?,
+      issueDescription: json['issue_description'] == null
+          ? null
+          : CreativeIssueDescriptionDto.fromJson(
+              json['issue_description'] as Map<String, dynamic>,
+            ),
+      solutionDirection: json['solution_direction'] == null
+          ? null
+          : CreativeSolutionDirectionDto.fromJson(
+              json['solution_direction'] as Map<String, dynamic>,
+            ),
+      benefitsKpis: json['benefits_kpis'] == null
+          ? null
+          : CreativeBenefitsKpisDto.fromJson(
+              json['benefits_kpis'] as Map<String, dynamic>,
+            ),
+      solutionDescription: json['solution_description'] == null
+          ? null
+          : CreativeSolutionDescriptionDto.fromJson(
+              json['solution_description'] as Map<String, dynamic>,
+            ),
+      implementationPlan: json['implementation_plan'] == null
+          ? null
+          : CreativeImplementationPlanDto.fromJson(
+              json['implementation_plan'] as Map<String, dynamic>,
+            ),
+      risksChangeImpact: json['risks_change_impact'] == null
+          ? null
+          : CreativeRisksChangeImpactDto.fromJson(
+              json['risks_change_impact'] as Map<String, dynamic>,
+            ),
+      actualResults: json['actual_results'] == null
+          ? null
+          : CreativeActualResultsDto.fromJson(
+              json['actual_results'] as Map<String, dynamic>,
+            ),
+      rewardPoints: (json['reward_points'] as num?)?.toInt(),
+      reviewerComment: json['reviewer_comment'] as String?,
+      reviewDueDate: json['review_due_date'] as String?,
+      submittedAt: json['submitted_at'] as String?,
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
+      finalScore: (json['final_score'] as num?)?.toInt(),
+      maxScore: (json['max_score'] as num?)?.toInt(),
+      attachments: (json['attachments'] as List<dynamic>?)
+          ?.map((e) => AttachmentDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      reviewerEscalateComment: json['reviewer_escalate_comment'] as String?,
+      departmentHeadComment: json['department_head_comment'] as String?,
+      copyRightReviewerIds: (json['copy_right_reviewer_ids'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList(),
+      copyRightSubmitted: json['copy_right_submitted'] as bool?,
+      assessed: json['assessed'] as bool?,
+      implementationScope: json['implementation_scope'] == null
+          ? null
+          : ImplementationScopeDto.fromJson(
+              json['implementation_scope'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$CreativeDetailDtoToJson(CreativeDetailDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'owner_id': instance.ownerId,
+      'owner_name': instance.ownerName,
+      'approver_id': instance.approverId,
+      'reviewer_id': instance.reviewerId,
+      'department_head_id': instance.departmentHeadId,
+      'apply_level_id': instance.applyLevelId,
+      'apply_level_name': instance.applyLevelName,
+      'domain_ids': instance.domainIds,
+      'domain_names': instance.domainNames,
+      'co_authors': instance.coAuthors,
+      'status': _$ProcessStatusEnumMap[instance.status]!,
+      'title': instance.title,
+      'description': instance.description,
+      'summary': instance.summary,
+      'issue_description': instance.issueDescription,
+      'solution_direction': instance.solutionDirection,
+      'benefits_kpis': instance.benefitsKpis,
+      'solution_description': instance.solutionDescription,
+      'implementation_plan': instance.implementationPlan,
+      'implementation_scope': instance.implementationScope,
+      'risks_change_impact': instance.risksChangeImpact,
+      'actual_results': instance.actualResults,
+      'reward_points': instance.rewardPoints,
+      'reviewer_comment': instance.reviewerComment,
+      'reviewer_escalate_comment': instance.reviewerEscalateComment,
+      'department_head_comment': instance.departmentHeadComment,
+      'close_comment': instance.closeComment,
+      'review_due_date': instance.reviewDueDate,
+      'submitted_at': instance.submittedAt,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
+      'final_score': instance.finalScore,
+      'max_score': instance.maxScore,
+      'attachments': instance.attachments,
+      'copy_right_reviewer_ids': instance.copyRightReviewerIds,
+      'copy_right_submitted': instance.copyRightSubmitted,
+      'assessed': instance.assessed,
+    };
+
+const _$ProcessStatusEnumMap = {
+  ProcessStatus.draft: 'draft',
+  ProcessStatus.needMoreInfo: 'needMoreInfo',
+  ProcessStatus.underReview: 'underReview',
+  ProcessStatus.pendingApproval: 'pendingApproval',
+  ProcessStatus.approvedPendingExpert: 'approvedPendingExpert',
+  ProcessStatus.expertReviewed: 'expertReviewed',
+  ProcessStatus.approved: 'approved',
+  ProcessStatus.rejected: 'rejected',
+  ProcessStatus.copyrightChecking: 'copyrightChecking',
+  ProcessStatus.copyrightReviewed: 'copyrightReviewed',
+  ProcessStatus.pendingInspection: 'pendingInspection',
+  ProcessStatus.underAssessment: 'underAssessment',
+  ProcessStatus.assessed: 'assessed',
+  ProcessStatus.unknown: 'unknown',
+};
+
+CreativeDetailCoAuthorDto _$CreativeDetailCoAuthorDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeDetailCoAuthorDto(
+  userId: (json['user_id'] as num).toInt(),
+  userName: json['user_name'] as String,
+  contribution: (json['contribution'] as num).toInt(),
+  role: json['role'] as String,
+);
+
+Map<String, dynamic> _$CreativeDetailCoAuthorDtoToJson(
+  CreativeDetailCoAuthorDto instance,
+) => <String, dynamic>{
+  'user_id': instance.userId,
+  'user_name': instance.userName,
+  'contribution': instance.contribution,
+  'role': instance.role,
+};
+
+CreativeIssueDescriptionDto _$CreativeIssueDescriptionDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeIssueDescriptionDto(
+  proposingUnit: json['proposing_unit'] as String,
+  issueDescription:
+      CreativeIssueDescriptionDto._readIssueDescription(
+            json,
+            'issueDescription',
+          )
+          as String,
+);
+
+Map<String, dynamic> _$CreativeIssueDescriptionDtoToJson(
+  CreativeIssueDescriptionDto instance,
+) => <String, dynamic>{
+  'proposing_unit': instance.proposingUnit,
+  'issueDescription': instance.issueDescription,
+};
+
+CreativeSolutionDirectionDto _$CreativeSolutionDirectionDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeSolutionDirectionDto(
+  solutionIdea:
+      CreativeSolutionDirectionDto._readSolutionIdea(json, 'solutionIdea')
+          as String,
+  expectedScope:
+      CreativeSolutionDirectionDto._readExpectedScope(json, 'expectedScope')
+          as String,
+);
+
+Map<String, dynamic> _$CreativeSolutionDirectionDtoToJson(
+  CreativeSolutionDirectionDto instance,
+) => <String, dynamic>{
+  'solutionIdea': instance.solutionIdea,
+  'expectedScope': instance.expectedScope,
+};
+
+CreativeActualResultsDto _$CreativeActualResultsDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeActualResultsDto(
+  implementationResults:
+      CreativeActualResultsDto._readImplementationResults(
+            json,
+            'implementationResults',
+          )
+          as String?,
+  measurementResults: json['measurement_results'] as String?,
+  lessonsLearned: json['lessons_learned'] as String?,
+);
+
+Map<String, dynamic> _$CreativeActualResultsDtoToJson(
+  CreativeActualResultsDto instance,
+) => <String, dynamic>{
+  'implementationResults': instance.implementationResults,
+  'measurement_results': instance.measurementResults,
+  'lessons_learned': instance.lessonsLearned,
+};
+
+CreativeBenefitsKpisDto _$CreativeBenefitsKpisDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeBenefitsKpisDto(
+  objectivesKpis:
+      CreativeBenefitsKpisDto._readObjectivesKpis(json, 'objectivesKpis')
+          as String,
+  expectedBenefits: json['expected_benefits'] as String? ?? '',
+);
+
+Map<String, dynamic> _$CreativeBenefitsKpisDtoToJson(
+  CreativeBenefitsKpisDto instance,
+) => <String, dynamic>{
+  'objectivesKpis': instance.objectivesKpis,
+  'expected_benefits': instance.expectedBenefits,
+};
+
+CreativeSolutionDescriptionDto _$CreativeSolutionDescriptionDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeSolutionDescriptionDto(
+  approach: json['approach'] as String,
+  description: json['description'] as String,
+  expectedChanges: json['expected_changes'] as String,
+);
+
+Map<String, dynamic> _$CreativeSolutionDescriptionDtoToJson(
+  CreativeSolutionDescriptionDto instance,
+) => <String, dynamic>{
+  'approach': instance.approach,
+  'description': instance.description,
+  'expected_changes': instance.expectedChanges,
+};
+
+CreativeImplementationPlanDto _$CreativeImplementationPlanDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeImplementationPlanDto(
+  plan: json['plan'] as String? ?? '',
+  resourcesCosts:
+      CreativeImplementationPlanDto._readResourcesCosts(json, 'resourcesCosts')
+          as String,
+);
+
+Map<String, dynamic> _$CreativeImplementationPlanDtoToJson(
+  CreativeImplementationPlanDto instance,
+) => <String, dynamic>{
+  'plan': instance.plan,
+  'resourcesCosts': instance.resourcesCosts,
+};
+
+CreativeRisksChangeImpactDto _$CreativeRisksChangeImpactDtoFromJson(
+  Map<String, dynamic> json,
+) => CreativeRisksChangeImpactDto(
+  risks: json['risks'] as String? ?? '',
+  changeImpact:
+      CreativeRisksChangeImpactDto._readChangeImpact(json, 'changeImpact')
+          as String,
+);
+
+Map<String, dynamic> _$CreativeRisksChangeImpactDtoToJson(
+  CreativeRisksChangeImpactDto instance,
+) => <String, dynamic>{
+  'risks': instance.risks,
+  'changeImpact': instance.changeImpact,
+};

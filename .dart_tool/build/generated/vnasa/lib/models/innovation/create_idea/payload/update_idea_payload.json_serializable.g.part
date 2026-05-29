@@ -1,0 +1,39 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+UpdateIdeaPayload _$UpdateIdeaPayloadFromJson(Map<String, dynamic> json) =>
+    UpdateIdeaPayload(
+      title: json['title'] as String?,
+      domainIds: (json['domain_ids'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+      applyLevelId: (json['apply_level_id'] as num).toInt(),
+      description: json['description'] as String?,
+      attachmentIds: (json['attachment_ids'] as List<dynamic>?)
+          ?.map((e) => (e as num).toInt())
+          .toList(),
+      solutionDirection: json['solution_direction'] as String?,
+      benefit: json['benefit'] as String?,
+      resubmitStatus: $enumDecodeNullable(
+        _$ResubmitStatusEnumMap,
+        json['resubmit_status'],
+      ),
+    );
+
+Map<String, dynamic> _$UpdateIdeaPayloadToJson(UpdateIdeaPayload instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'domain_ids': instance.domainIds,
+      'apply_level_id': instance.applyLevelId,
+      'description': instance.description,
+      'attachment_ids': instance.attachmentIds,
+      'solution_direction': instance.solutionDirection,
+      'benefit': instance.benefit,
+      'resubmit_status': _$ResubmitStatusEnumMap[instance.resubmitStatus],
+    };
+
+const _$ResubmitStatusEnumMap = {
+  ResubmitStatus.draft: 'DRAFT',
+  ResubmitStatus.resubmitted: 'RESUBMITTED',
+};

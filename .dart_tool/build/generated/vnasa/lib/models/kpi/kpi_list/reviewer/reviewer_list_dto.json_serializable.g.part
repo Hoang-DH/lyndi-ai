@@ -1,0 +1,25 @@
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ReviewerListDto _$ReviewerListDtoFromJson(Map<String, dynamic> json) =>
+    ReviewerListDto(
+      total: (json['total'] as num?)?.toInt(),
+      totalUnReviewed: (json['total_un_reviewed'] as num?)?.toInt(),
+      totalReviewed: (json['total_reviewed'] as num?)?.toInt(),
+      unReviewedList: (json['un_reviewed_list'] as List<dynamic>?)
+          ?.map((e) => KpiRevieweeDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      reviewedList: (json['reviewed_list'] as List<dynamic>?)
+          ?.map((e) => KpiRevieweeDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$ReviewerListDtoToJson(ReviewerListDto instance) =>
+    <String, dynamic>{
+      'total': instance.total,
+      'total_un_reviewed': instance.totalUnReviewed,
+      'total_reviewed': instance.totalReviewed,
+      'un_reviewed_list': instance.unReviewedList,
+      'reviewed_list': instance.reviewedList,
+    };
