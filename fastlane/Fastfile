@@ -6,20 +6,6 @@ before_all do
   Dotenv.overload('.env')
 end
 
-platform :ios do
-  lane :deploy_app_development do
-    sh 'flutter build ipa --export-options-plist "$(pwd)/ios/exportDevOptions.plist" --flavor development --dart-define=FLAVOR=development'
-    firebase_app_distribution(
-      app: ENV["IOS_APP_ID_DEV"],
-      groups: ENV["GROUP_TESTER"],
-      release_notes: "New release " + Today,
-      firebase_cli_token: ENV["FIREBASE_TOKEN"],
-      ipa_path: "build/ios/ipa/" + ENV["IPA_FILE_NAME_DEV"],
-      debug: true
-    )
-  end
-end
-
 platform :android do
   lane :deploy_app_development do
     sh "flutter build apk --no-shrink --flavor development --dart-define=FLAVOR=development"

@@ -3,3 +3,4 @@
 export 'local_service.dart';
 export 'profile_api_service.dart';
 export 'base_api_service.dart';
+export 'home_api_service.dart';

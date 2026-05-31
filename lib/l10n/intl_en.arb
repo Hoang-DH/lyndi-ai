@@ -3,5 +3,21 @@
   "login": "Login",
   "home_page": "Home Page",
   "server_error": "Something went wrong",
-  "no_data": "No data"
+  "no_data": "No data",
+  "home_title": "Lyndi AI",
+  "home_tab_ai_prompt": "AI Prompt",
+  "home_tab_expand": "Expand",
+  "home_tab_remove": "Remove",
+  "home_tab_more": "More",
+  "home_tab_less": "Less",
+  "home_tab_enhance": "Enhance",
+  "home_tab_retake": "Retake",
+  "home_tab_ai_background": "AI Background",
+  "home_section_more": "More",
+  "nav_home": "Home",
+  "nav_video_gen": "Video Gen",
+  "nav_gallery": "Gallery",
+  "nav_ai_prompt": "AI Prompt",
+  "style_list_title": "List",
+  "style_detail_choose": "Choose Photo"
 }

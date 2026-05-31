@@ -8,6 +8,11 @@ class MainRoute {
   @protected
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case HomePage.routeName:
+        return MaterialPageRoute(
+          builder: (context) => const HomePage(),
+          settings: settings,
+        );
       case TopPage.routeName:
         return MaterialPageRoute(
           builder: (context) => const TopPage(),
@@ -16,6 +21,18 @@ class MainRoute {
       case LoginPage.routeName:
         return MaterialPageRoute(
           builder: (context) => const LoginPage(),
+          settings: settings,
+        );
+      case StyleListPage.routeName:
+        final categoryId = settings.arguments as String? ?? '';
+        return MaterialPageRoute(
+          builder: (context) => StyleListPage(initialCategoryId: categoryId),
+          settings: settings,
+        );
+      case StyleDetailPage.routeName:
+        final item = settings.arguments as StyleCardDto;
+        return MaterialPageRoute(
+          builder: (context) => StyleDetailPage(item: item),
           settings: settings,
         );
       default:
@@ -31,7 +48,7 @@ class MainNavigator extends StatelessWidget {
   Widget build(BuildContext context) {
     return NavigatorSupport(
       key: GetIt.instance.get<NavigationService>().mainNavigationKey,
-      initialRoute: TopPage.routeName,
+      initialRoute: HomePage.routeName,
       onGenerateRoute: (settings) {
         return MainRoute.onGenerateRoute(settings);
       },

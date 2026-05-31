@@ -44,25 +44,7 @@ class Application extends StatelessWidget {
             GlobalCupertinoLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
           ],
-          home: AuthNavigation(
-            //Flow after user login success this page need user NavigatorSupport
-            authorizedBuilder: (context) {
-              return const MainNavigator();
-            },
-            //Flow after user login success
-            splashScreen: AppSplashPage((context) async {
-              if (GetIt.instance.get<LocalService>().isAuthorized()) {
-                return AuthNavigationState.authorized();
-              } else {
-                return AuthNavigationState.unAuthorized();
-              }
-            }),
-            //Flow user login success this page need user NavigatorSupport
-            unAuthorizedBuilder: (context) {
-              return const AuthenticationNavigator();
-            },
-            maintenanceBuilder: (context) => Container(),
-          ),
+          home: const MainNavigator(),
         );
       },
     );

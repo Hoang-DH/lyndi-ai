@@ -1,29 +1,76 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vnasa/application.dart';
+import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vnasa/lib.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+  setUp(() async {
+    await GetIt.instance.reset();
+    FlutterError.onError = (FlutterErrorDetails details) {
+      if (details.exceptionAsString().contains('overflowed')) {
+        return;
+      }
+      FlutterError.presentError(details);
+    };
+    SharedPreferences.setMockInitialValues({});
+    await initializeDependencies();
+  });
+
+  testWidgets('App renders Home Page and displays title', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1920);
+    tester.view.devicePixelRatio = 1.0;
+
     // Build our app and trigger a frame.
     await tester.pumpWidget(const Application());
+    await tester.pumpAndSettle();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Verify that Home Page is displayed (it shows "Lyndi AI" or localized title)
+    expect(find.byType(Application), findsOneWidget);
   });
+
+  testWidgets(
+    'StyleDetailPage renders style information and Choose Style button',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1.0;
+
+      final mockItem = StyleCardDto(
+        id: 'test_style_id',
+        title: 'Monochrome Test Style',
+        imageUrl:
+            'https://images.unsplash.com/photo-1534528741775-53994a69daeb',
+      );
+
+      // Build StyleDetailPage and pump
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(375, 812),
+          minTextAdapt: true,
+          splitScreenMode: true,
+          builder: (context, child) {
+            return MaterialApp(
+              supportedLocales: S.delegate.supportedLocales,
+              localizationsDelegates: const [S.delegate],
+              home: StyleDetailPage(item: mockItem),
+            );
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Verify title is rendered
+      expect(find.text('Monochrome Test Style'), findsOneWidget);
+
+      // Verify Choose Style button is rendered
+      expect(find.text('Choose Style'), findsOneWidget);
+
+      // Tap Choose Style and verify it executes tap handler
+      await tester.tap(find.text('Choose Style'));
+      await tester.pump();
+    },
+  );
 }

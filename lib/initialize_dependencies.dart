@@ -48,4 +48,12 @@ Future initializeDependencies() async {
   GetIt.instance.registerSingleton(
     LoginCubit(oauth2manager: GetIt.instance.get()),
   );
+
+  GetIt.instance.registerSingleton<HomeApiService>(HomeApiServiceImpl());
+  GetIt.instance.registerFactory<HomeCubit>(
+    () => HomeCubit(homeApiService: GetIt.instance.get()),
+  );
+  GetIt.instance.registerFactory<StyleListCubit>(
+    () => StyleListCubit(homeApiService: GetIt.instance.get()),
+  );
 }

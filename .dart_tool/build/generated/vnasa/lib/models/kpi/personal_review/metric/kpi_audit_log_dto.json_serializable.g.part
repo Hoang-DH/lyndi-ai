@@ -1,9 +1,0 @@
-// **************************************************************************
-// JsonSerializableGenerator
-// **************************************************************************
-
-KpiAuditLogDto _$KpiAuditLogDtoFromJson(Map<String, dynamic> json) =>
-    KpiAuditLogDto();
-
-Map<String, dynamic> _$KpiAuditLogDtoToJson(KpiAuditLogDto instance) =>
-    <String, dynamic>{};

@@ -24,10 +24,28 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "hello_world": MessageLookupByLibrary.simpleMessage("Hello World"),
     "home_page": MessageLookupByLibrary.simpleMessage("Home Page"),
+    "home_section_more": MessageLookupByLibrary.simpleMessage("More"),
+    "home_tab_ai_background": MessageLookupByLibrary.simpleMessage(
+      "AI Background",
+    ),
+    "home_tab_ai_prompt": MessageLookupByLibrary.simpleMessage("AI Prompt"),
+    "home_tab_enhance": MessageLookupByLibrary.simpleMessage("Enhance"),
+    "home_tab_expand": MessageLookupByLibrary.simpleMessage("Expand"),
+    "home_tab_less": MessageLookupByLibrary.simpleMessage("Less"),
+    "home_tab_more": MessageLookupByLibrary.simpleMessage("More"),
+    "home_tab_remove": MessageLookupByLibrary.simpleMessage("Remove"),
+    "home_tab_retake": MessageLookupByLibrary.simpleMessage("Retake"),
+    "home_title": MessageLookupByLibrary.simpleMessage("Lyndi AI"),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
+    "nav_ai_prompt": MessageLookupByLibrary.simpleMessage("AI Prompt"),
+    "nav_gallery": MessageLookupByLibrary.simpleMessage("Gallery"),
+    "nav_home": MessageLookupByLibrary.simpleMessage("Home"),
+    "nav_video_gen": MessageLookupByLibrary.simpleMessage("Video Gen"),
     "no_data": MessageLookupByLibrary.simpleMessage("No data"),
     "server_error": MessageLookupByLibrary.simpleMessage(
       "Something went wrong",
     ),
+    "style_detail_choose": MessageLookupByLibrary.simpleMessage("Choose Style"),
+    "style_list_title": MessageLookupByLibrary.simpleMessage("List"),
   };
 }

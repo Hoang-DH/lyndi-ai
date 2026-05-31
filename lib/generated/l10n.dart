@@ -83,6 +83,106 @@ class S {
   String get no_data {
     return Intl.message('No data', name: 'no_data', desc: '', args: []);
   }
+
+  /// `Lyndi AI`
+  String get home_title {
+    return Intl.message('Lyndi AI', name: 'home_title', desc: '', args: []);
+  }
+
+  /// `AI Prompt`
+  String get home_tab_ai_prompt {
+    return Intl.message(
+      'AI Prompt',
+      name: 'home_tab_ai_prompt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Expand`
+  String get home_tab_expand {
+    return Intl.message('Expand', name: 'home_tab_expand', desc: '', args: []);
+  }
+
+  /// `Remove`
+  String get home_tab_remove {
+    return Intl.message('Remove', name: 'home_tab_remove', desc: '', args: []);
+  }
+
+  /// `More`
+  String get home_tab_more {
+    return Intl.message('More', name: 'home_tab_more', desc: '', args: []);
+  }
+
+  /// `Less`
+  String get home_tab_less {
+    return Intl.message('Less', name: 'home_tab_less', desc: '', args: []);
+  }
+
+  /// `Enhance`
+  String get home_tab_enhance {
+    return Intl.message(
+      'Enhance',
+      name: 'home_tab_enhance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retake`
+  String get home_tab_retake {
+    return Intl.message('Retake', name: 'home_tab_retake', desc: '', args: []);
+  }
+
+  /// `AI Background`
+  String get home_tab_ai_background {
+    return Intl.message(
+      'AI Background',
+      name: 'home_tab_ai_background',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More`
+  String get home_section_more {
+    return Intl.message('More', name: 'home_section_more', desc: '', args: []);
+  }
+
+  /// `Home`
+  String get nav_home {
+    return Intl.message('Home', name: 'nav_home', desc: '', args: []);
+  }
+
+  /// `Video Gen`
+  String get nav_video_gen {
+    return Intl.message('Video Gen', name: 'nav_video_gen', desc: '', args: []);
+  }
+
+  /// `Gallery`
+  String get nav_gallery {
+    return Intl.message('Gallery', name: 'nav_gallery', desc: '', args: []);
+  }
+
+  /// `AI Prompt`
+  String get nav_ai_prompt {
+    return Intl.message('AI Prompt', name: 'nav_ai_prompt', desc: '', args: []);
+  }
+
+  /// `List`
+  String get style_list_title {
+    return Intl.message('List', name: 'style_list_title', desc: '', args: []);
+  }
+
+  /// `Choose Style`
+  String get style_detail_choose {
+    return Intl.message(
+      'Choose Style',
+      name: 'style_detail_choose',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

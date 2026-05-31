@@ -3,3 +3,6 @@
 export 'login/login.dart';
 export 'splash/splash.dart';
 export 'top_page/top_page.dart';
+export 'home/home_page.dart';
+export 'style_list/style_list_page.dart';
+export 'style_detail/style_detail_page.dart';
