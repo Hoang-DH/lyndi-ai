@@ -154,15 +154,17 @@ class _SelectPhotoViewState extends State<SelectPhotoView> {
                       return GestureDetector(
                         onTap: selectedPhotoId != null
                             ? () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Next tapped with photo ID: $selectedPhotoId',
-                                    ),
-                                    duration: const Duration(seconds: 2),
-                                  ),
+                                final selectedPhoto = state.maybeWhen(
+                                  success: (photos, _) => photos.firstWhere((p) => p.id == selectedPhotoId),
+                                  orElse: () => null,
                                 );
-                                Navigator.pop(context);
+                                if (selectedPhoto != null) {
+                                  Navigator.pushNamed(
+                                    context,
+                                    CropPhotoPage.routeName,
+                                    arguments: selectedPhoto,
+                                  );
+                                }
                               }
                             : null,
                         child: Container(

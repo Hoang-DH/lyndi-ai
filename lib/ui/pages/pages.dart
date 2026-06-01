@@ -7,3 +7,4 @@ export 'home/home_page.dart';
 export 'style_list/style_list_page.dart';
 export 'style_detail/style_detail_page.dart';
 export 'select_photo/select_photo_page.dart';
+export 'crop_photo/crop_photo_page.dart';

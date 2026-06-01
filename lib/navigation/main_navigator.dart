@@ -39,6 +39,12 @@ class MainRoute {
           builder: (context) => const SelectPhotoPage(),
           settings: settings,
         );
+      case CropPhotoPage.routeName:
+        final selectedPhoto = settings.arguments as AlbumPhotoDto;
+        return MaterialPageRoute(
+          builder: (context) => CropPhotoPage(photo: selectedPhoto),
+          settings: settings,
+        );
       default:
         return null;
     }

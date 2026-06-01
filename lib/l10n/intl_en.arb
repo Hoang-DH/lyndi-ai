@@ -25,5 +25,10 @@
   "select_photo_all_albums": "All albums",
   "select_photo_recent": "Recent",
   "select_photo_portrait": "Portrait",
-  "select_photo_recent_album": "Recent Photos from Album"
+  "select_photo_recent_album": "Recent Photos from Album",
+  "crop_photo_title": "Crop",
+  "crop_photo_select_scale": "Select the area scale",
+  "crop_photo_generate": "Generate",
+  "crop_photo_success_title": "Success",
+  "crop_photo_success_message": "Photo generated successfully!"
 }

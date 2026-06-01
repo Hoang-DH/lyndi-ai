@@ -22,6 +22,15 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "crop_photo_generate": MessageLookupByLibrary.simpleMessage("Generate"),
+    "crop_photo_select_scale": MessageLookupByLibrary.simpleMessage(
+      "Select the area scale",
+    ),
+    "crop_photo_success_message": MessageLookupByLibrary.simpleMessage(
+      "Photo generated successfully!",
+    ),
+    "crop_photo_success_title": MessageLookupByLibrary.simpleMessage("Success"),
+    "crop_photo_title": MessageLookupByLibrary.simpleMessage("Crop"),
     "hello_world": MessageLookupByLibrary.simpleMessage("Hello World"),
     "home_page": MessageLookupByLibrary.simpleMessage("Home Page"),
     "home_section_more": MessageLookupByLibrary.simpleMessage("More"),

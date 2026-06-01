@@ -82,6 +82,21 @@ The app navigates between screens registered dynamically inside [main_navigator.
       - **Templates**: Sized cards representing preset templates.
     - **Recent Grid**: A 4-column `GridView` displaying photos. Local and network assets are supported (`Image.file` / `Image.network`). Selection state is highlighted with a brand purple border outline.
 
+### E. Crop Photo Screen
+- **Figma Frame Node**: [1-5072](https://www.figma.com/design/DQVOqTLRzJ1OWRxAglec8p/Graduation-Thesis?node-id=1-5072)
+- **Route**: `CropPhotoPage.routeName` (`/crop-photo`)
+- **Structure**:
+  - Opened after a user successfully chooses a photo and clicks "Next" on the `SelectPhotoPage` (receives `AlbumPhotoDto` parameter).
+  - **Layout**:
+    - **Header**: Back button alongside localized "Crop" page title.
+    - **Viewport Container**: Logical dimensioned container (`335.w` x `400.h`) housing the photo under a rule-of-thirds grid. By default, it initializes in **Freeform Crop Mode** with no ratio selected, and the crop box occupies 100% of the image container. The crop box border (scaffold) is styled with the brand purple color (`Color(0xFF8D38FD)`), while the inner grid lines are white.
+    - **Interactive Gestures & Movement**: Supports 8-way resizing and translation:
+      - Resizing: Dragging from the 4 corner handles (purple circles) or the 4 side handles (transparent borders) resizes the crop box. Resizing scales freeform by default and is locked proportionally when an aspect ratio is selected.
+      - Translation: Dragging anywhere inside the crop box (the rule-of-thirds grid area) translates the entire viewport box (`left`/`top` offsets), strictly clamped to prevent moving outside the image boundaries.
+    - **Ratio Selectors**: Selectable aspect ratio cards (1:1, 3:4, 9:16, 2:3) with active brand purple borders. No ratio card is selected initially.
+    - **Generate CTA Button**: Purple pill button with a sparkle icon. Shows a loading spinner during simulated generation, and displays a custom success popup modal on completion.
+    - **Success Modal**: Renders a card containing the actual cropped portion of the selected photo, dynamically scaled and rendered using a custom positioned alignment translation Stack.
+
 ---
 
 ## 3. Figma Asset Registry

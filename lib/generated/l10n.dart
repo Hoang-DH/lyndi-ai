@@ -238,6 +238,51 @@ class S {
       args: [],
     );
   }
+
+  /// `Crop`
+  String get crop_photo_title {
+    return Intl.message('Crop', name: 'crop_photo_title', desc: '', args: []);
+  }
+
+  /// `Select the area scale`
+  String get crop_photo_select_scale {
+    return Intl.message(
+      'Select the area scale',
+      name: 'crop_photo_select_scale',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Generate`
+  String get crop_photo_generate {
+    return Intl.message(
+      'Generate',
+      name: 'crop_photo_generate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Success`
+  String get crop_photo_success_title {
+    return Intl.message(
+      'Success',
+      name: 'crop_photo_success_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Photo generated successfully!`
+  String get crop_photo_success_message {
+    return Intl.message(
+      'Photo generated successfully!',
+      name: 'crop_photo_success_message',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

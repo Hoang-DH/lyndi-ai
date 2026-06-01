@@ -5,3 +5,4 @@ export 'profile_api_service.dart';
 export 'base_api_service.dart';
 export 'home_api_service.dart';
 export 'select_photo_api_service.dart';
+export 'crop_photo_api_service.dart';
