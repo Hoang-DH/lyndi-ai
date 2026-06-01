@@ -19,5 +19,11 @@
   "nav_gallery": "Gallery",
   "nav_ai_prompt": "AI Prompt",
   "style_list_title": "List",
-  "style_detail_choose": "Choose Photo"
+  "style_detail_choose": "Choose Style",
+  "select_photo_title": "Select photo",
+  "select_photo_next": "Next",
+  "select_photo_all_albums": "All albums",
+  "select_photo_recent": "Recent",
+  "select_photo_portrait": "Portrait",
+  "select_photo_recent_album": "Recent Photos from Album"
 }

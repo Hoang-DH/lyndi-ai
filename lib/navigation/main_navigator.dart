@@ -5,7 +5,6 @@ import 'package:get_it/get_it.dart';
 class MainRoute {
   /// don't forget to add [settings] parameter to the method [MaterialPageRoute]
   /// this will help to popUntil the route
-  @protected
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case HomePage.routeName:
@@ -33,6 +32,11 @@ class MainRoute {
         final item = settings.arguments as StyleCardDto;
         return MaterialPageRoute(
           builder: (context) => StyleDetailPage(item: item),
+          settings: settings,
+        );
+      case SelectPhotoPage.routeName:
+        return MaterialPageRoute(
+          builder: (context) => const SelectPhotoPage(),
           settings: settings,
         );
       default:

@@ -183,6 +183,61 @@ class S {
       args: [],
     );
   }
+
+  /// `Select photo`
+  String get select_photo_title {
+    return Intl.message(
+      'Select photo',
+      name: 'select_photo_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get select_photo_next {
+    return Intl.message('Next', name: 'select_photo_next', desc: '', args: []);
+  }
+
+  /// `All albums`
+  String get select_photo_all_albums {
+    return Intl.message(
+      'All albums',
+      name: 'select_photo_all_albums',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recent`
+  String get select_photo_recent {
+    return Intl.message(
+      'Recent',
+      name: 'select_photo_recent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Portrait`
+  String get select_photo_portrait {
+    return Intl.message(
+      'Portrait',
+      name: 'select_photo_portrait',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recent Photos from Album`
+  String get select_photo_recent_album {
+    return Intl.message(
+      'Recent Photos from Album',
+      name: 'select_photo_recent_album',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

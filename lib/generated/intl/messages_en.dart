@@ -42,6 +42,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "nav_home": MessageLookupByLibrary.simpleMessage("Home"),
     "nav_video_gen": MessageLookupByLibrary.simpleMessage("Video Gen"),
     "no_data": MessageLookupByLibrary.simpleMessage("No data"),
+    "select_photo_all_albums": MessageLookupByLibrary.simpleMessage(
+      "All albums",
+    ),
+    "select_photo_next": MessageLookupByLibrary.simpleMessage("Next"),
+    "select_photo_portrait": MessageLookupByLibrary.simpleMessage("Portrait"),
+    "select_photo_recent": MessageLookupByLibrary.simpleMessage("Recent"),
+    "select_photo_recent_album": MessageLookupByLibrary.simpleMessage(
+      "Recent Photos from Album",
+    ),
+    "select_photo_title": MessageLookupByLibrary.simpleMessage("Select photo"),
     "server_error": MessageLookupByLibrary.simpleMessage(
       "Something went wrong",
     ),

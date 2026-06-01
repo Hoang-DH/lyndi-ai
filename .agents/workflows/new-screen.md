@@ -1,6 +1,7 @@
 ---
 description: "Create a new feature screen following VNASA Flutter conventions"
 ---
+
 # New Screen
 
 Create a new feature screen following VNASA Flutter conventions.
@@ -59,3 +60,4 @@ Create a new feature screen following VNASA Flutter conventions.
    flutter analyze
    flutter test
    ```
+10. **Add UI context to [design.md](/Users/ric.do/Documents/Dev/linhi-dev/Graduation/lyndi-ai/lyndi-mobile/design.md)

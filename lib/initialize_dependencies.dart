@@ -56,4 +56,10 @@ Future initializeDependencies() async {
   GetIt.instance.registerFactory<StyleListCubit>(
     () => StyleListCubit(homeApiService: GetIt.instance.get()),
   );
+  GetIt.instance.registerSingleton<SelectPhotoApiService>(
+    SelectPhotoApiServiceImpl(),
+  );
+  GetIt.instance.registerFactory<SelectPhotoCubit>(
+    () => SelectPhotoCubit(selectPhotoApiService: GetIt.instance.get()),
+  );
 }

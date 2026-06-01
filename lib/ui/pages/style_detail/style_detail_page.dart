@@ -113,13 +113,7 @@ class StyleDetailPage extends StatelessWidget {
                     // "Choose Style" Action Button
                     GestureDetector(
                       onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('Style chosen: ${item.title}'),
-                            duration: const Duration(seconds: 2),
-                          ),
-                        );
-                        Navigator.pop(context);
+                        Navigator.pushNamed(context, SelectPhotoPage.routeName);
                       },
                       child: Container(
                         width: 335.w,

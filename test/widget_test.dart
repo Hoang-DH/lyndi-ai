@@ -55,6 +55,7 @@ void main() {
             return MaterialApp(
               supportedLocales: S.delegate.supportedLocales,
               localizationsDelegates: const [S.delegate],
+              onGenerateRoute: MainRoute.onGenerateRoute,
               home: StyleDetailPage(item: mockItem),
             );
           },
@@ -70,7 +71,7 @@ void main() {
 
       // Tap Choose Style and verify it executes tap handler
       await tester.tap(find.text('Choose Style'));
-      await tester.pump();
+      await tester.pumpAndSettle();
     },
   );
 }
