@@ -70,6 +70,18 @@ The app navigates between screens registered dynamically inside [main_navigator.
     - Preview Container: Sized network image (`335.w` x `340.h`) clipped with rounded corners (`24.r`).
     - Action CTA: Prominent brand purple button labeled "Choose Style" which returns to the prior screen.
 
+### D. Select Photo Screen
+- **Route**: `SelectPhotoPage.routeName` (`/select-photo`)
+- **Structure**:
+  - Opened via user interaction when a photo needs to be captured or chosen.
+  - **Layout**:
+    - **Header**: Back button, page title text ("Select Photo"), and dynamic "Next" button (brand purple when a photo is selected, muted gray otherwise).
+    - **Filter Bar**: Contains a dropdown for album selection ("All Albums") and horizontal text navigation tabs ("Recent", "Portrait", etc.).
+    - **Quick Template Row**:
+      - **Camera Tile**: Custom dashed border (`DashedBorderPainter`) container that requests camera permissions and launches the device camera via `image_picker`.
+      - **Templates**: Sized cards representing preset templates.
+    - **Recent Grid**: A 4-column `GridView` displaying photos. Local and network assets are supported (`Image.file` / `Image.network`). Selection state is highlighted with a brand purple border outline.
+
 ---
 
 ## 3. Figma Asset Registry
@@ -105,14 +117,17 @@ lib/
 ├── models/                      # DTOs and Data Classes
 │   ├── base_models/             # Common API exception handlers / base structures
 │   ├── home/                    # home_dto.dart (StyleCardDto, StyleSectionDto)
+│   ├── select_photo/            # album_photo_dto.dart
 │   └── models.dart              # Global DTOs barrel export
 ├── services/                    # Api Services
 │   ├── home_api_service.dart    # HomeApiService abstract interface + mock data implementation
+│   ├── select_photo_api_service.dart # SelectPhotoApiService implementation
 │   └── services.dart            # Global services barrel export
 ├── logic/
 │   ├── cubits/                  # BLoC State Management Cubits
 │   │   ├── home/                # HomeCubit & HomeState
 │   │   ├── style_list/          # StyleListCubit & StyleListState
+│   │   ├── select_photo/        # SelectPhotoCubit & SelectPhotoState
 │   │   └── cubits.dart          # Global cubits barrel export
 │   └── logic.dart               # Logic module barrel export
 ├── navigation/                  # Application routing
@@ -126,6 +141,7 @@ lib/
     │   ├── home/                # home_page.dart + widgets (home_app_bar, style_card, etc.)
     │   ├── style_list/          # style_list_page.dart
     │   ├── style_detail/        # style_detail_page.dart
+    │   ├── select_photo/        # select_photo_page.dart
     │   └── pages.dart           # Pages module barrel export
     └── widgets/                 # Reusable layout widgets
 ```

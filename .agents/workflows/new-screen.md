@@ -60,4 +60,8 @@ Create a new feature screen following VNASA Flutter conventions.
    flutter analyze
    flutter test
    ```
-10. **Add UI context to [design.md](/Users/ric.do/Documents/Dev/linhi-dev/Graduation/lyndi-ai/lyndi-mobile/design.md)
+10. **Update UI context in [design.md](file:///Users/ric.do/Documents/Dev/linhi-dev/Graduation/lyndi-ai/lyndi-mobile/design.md)**:
+    - Document the new screen under **2. Screen & UI Page Architectures** (include its Figma Frame Node ID, route configuration, layout details, and custom widget hierarchy).
+    - If new vector assets are introduced, register them under **3. Figma Asset Registry**.
+    - Update **4. Code & Architecture Organization** if new directories or feature modules are created.
+    - This ensures future AI agents can maintain full UI context and adhere to established design tokens.
