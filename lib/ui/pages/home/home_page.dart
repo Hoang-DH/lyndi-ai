@@ -17,38 +17,51 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
 
+  late final GalleryCubit _galleryCubit;
   late final List<Widget> _pages;
 
   @override
   void initState() {
     super.initState();
+    _galleryCubit = GetIt.instance.get<GalleryCubit>();
     _pages = [
-      const HomeView(),
-      const _PlaceholderView(title: 'Video Gen Page'),
-      const _PlaceholderView(title: 'Gallery Page'),
-      const _PlaceholderView(title: 'AI Prompt Page'),
+      HomeView(onSelectTab: _onTabSelected),
+      const VideoGenPage(),
+      const GalleryView(),
+      const AIPromptPage(),
     ];
+  }
+
+  void _onTabSelected(int index) {
+    // Reload gallery data each time the user switches to the Gallery tab.
+    if (index == 2) {
+      _galleryCubit.loadImages();
+    }
+    setState(() {
+      _currentIndex = index;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
-      body: IndexedStack(index: _currentIndex, children: _pages),
-      bottomNavigationBar: HomeBottomNav(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+    return BlocProvider.value(
+      value: _galleryCubit,
+      child: Scaffold(
+        backgroundColor: const Color(0xFFFFFFFF),
+        body: IndexedStack(index: _currentIndex, children: _pages),
+        bottomNavigationBar: HomeBottomNav(
+          currentIndex: _currentIndex,
+          onTap: _onTabSelected,
+        ),
       ),
     );
   }
 }
 
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  final ValueChanged<int>? onSelectTab;
+
+  const HomeView({super.key, this.onSelectTab});
 
   @override
   State<HomeView> createState() => _HomeViewState();
@@ -99,7 +112,7 @@ class _HomeViewState extends State<HomeView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const HomeAppBar(),
-                      const HomeCategoryTabs(),
+                      HomeCategoryTabs(onSelectTab: widget.onSelectTab),
                       SizedBox(height: 16.h),
                       BlocBuilder<HomeCubit, HomeState>(
                         builder: (context, state) {
@@ -197,32 +210,6 @@ class _ErrorView extends StatelessWidget {
                 child: const Text('Retry'),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PlaceholderView extends StatelessWidget {
-  final String title;
-
-  const _PlaceholderView({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
-      body: SafeArea(
-        child: Center(
-          child: Text(
-            title,
-            style: TextStyle(
-              fontFamily: 'YuGothic',
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF19191A),
-            ),
           ),
         ),
       ),

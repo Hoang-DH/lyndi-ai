@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CropPhotoDto {
 
-@JsonKey(name: 'image_path') String get imagePath;@JsonKey(name: 'selected_ratio') String get selectedRatio;
+@JsonKey(name: 'image_path') String get imagePath;@JsonKey(name: 'selected_ratio') String get selectedRatio; String? get prompt;
 /// Create a copy of CropPhotoDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CropPhotoDtoCopyWith<CropPhotoDto> get copyWith => _$CropPhotoDtoCopyWithImpl<C
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CropPhotoDto&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.selectedRatio, selectedRatio) || other.selectedRatio == selectedRatio));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CropPhotoDto&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.selectedRatio, selectedRatio) || other.selectedRatio == selectedRatio)&&(identical(other.prompt, prompt) || other.prompt == prompt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imagePath,selectedRatio);
+int get hashCode => Object.hash(runtimeType,imagePath,selectedRatio,prompt);
 
 @override
 String toString() {
-  return 'CropPhotoDto(imagePath: $imagePath, selectedRatio: $selectedRatio)';
+  return 'CropPhotoDto(imagePath: $imagePath, selectedRatio: $selectedRatio, prompt: $prompt)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CropPhotoDtoCopyWith<$Res>  {
   factory $CropPhotoDtoCopyWith(CropPhotoDto value, $Res Function(CropPhotoDto) _then) = _$CropPhotoDtoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'image_path') String imagePath,@JsonKey(name: 'selected_ratio') String selectedRatio
+@JsonKey(name: 'image_path') String imagePath,@JsonKey(name: 'selected_ratio') String selectedRatio, String? prompt
 });
 
 
@@ -65,11 +65,12 @@ class _$CropPhotoDtoCopyWithImpl<$Res>
 
 /// Create a copy of CropPhotoDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? imagePath = null,Object? selectedRatio = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? imagePath = null,Object? selectedRatio = null,Object? prompt = freezed,}) {
   return _then(_self.copyWith(
 imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
 as String,selectedRatio: null == selectedRatio ? _self.selectedRatio : selectedRatio // ignore: cast_nullable_to_non_nullable
-as String,
+as String,prompt: freezed == prompt ? _self.prompt : prompt // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'image_path')  String imagePath, @JsonKey(name: 'selected_ratio')  String selectedRatio)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'image_path')  String imagePath, @JsonKey(name: 'selected_ratio')  String selectedRatio,  String? prompt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CropPhotoDto() when $default != null:
-return $default(_that.imagePath,_that.selectedRatio);case _:
+return $default(_that.imagePath,_that.selectedRatio,_that.prompt);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.imagePath,_that.selectedRatio);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'image_path')  String imagePath, @JsonKey(name: 'selected_ratio')  String selectedRatio)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'image_path')  String imagePath, @JsonKey(name: 'selected_ratio')  String selectedRatio,  String? prompt)  $default,) {final _that = this;
 switch (_that) {
 case _CropPhotoDto():
-return $default(_that.imagePath,_that.selectedRatio);case _:
+return $default(_that.imagePath,_that.selectedRatio,_that.prompt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +196,10 @@ return $default(_that.imagePath,_that.selectedRatio);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'image_path')  String imagePath, @JsonKey(name: 'selected_ratio')  String selectedRatio)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'image_path')  String imagePath, @JsonKey(name: 'selected_ratio')  String selectedRatio,  String? prompt)?  $default,) {final _that = this;
 switch (_that) {
 case _CropPhotoDto() when $default != null:
-return $default(_that.imagePath,_that.selectedRatio);case _:
+return $default(_that.imagePath,_that.selectedRatio,_that.prompt);case _:
   return null;
 
 }
@@ -210,11 +211,12 @@ return $default(_that.imagePath,_that.selectedRatio);case _:
 @JsonSerializable()
 
 class _CropPhotoDto implements CropPhotoDto {
-  const _CropPhotoDto({@JsonKey(name: 'image_path') required this.imagePath, @JsonKey(name: 'selected_ratio') required this.selectedRatio});
+  const _CropPhotoDto({@JsonKey(name: 'image_path') required this.imagePath, @JsonKey(name: 'selected_ratio') required this.selectedRatio, this.prompt});
   factory _CropPhotoDto.fromJson(Map<String, dynamic> json) => _$CropPhotoDtoFromJson(json);
 
 @override@JsonKey(name: 'image_path') final  String imagePath;
 @override@JsonKey(name: 'selected_ratio') final  String selectedRatio;
+@override final  String? prompt;
 
 /// Create a copy of CropPhotoDto
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +231,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CropPhotoDto&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.selectedRatio, selectedRatio) || other.selectedRatio == selectedRatio));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CropPhotoDto&&(identical(other.imagePath, imagePath) || other.imagePath == imagePath)&&(identical(other.selectedRatio, selectedRatio) || other.selectedRatio == selectedRatio)&&(identical(other.prompt, prompt) || other.prompt == prompt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imagePath,selectedRatio);
+int get hashCode => Object.hash(runtimeType,imagePath,selectedRatio,prompt);
 
 @override
 String toString() {
-  return 'CropPhotoDto(imagePath: $imagePath, selectedRatio: $selectedRatio)';
+  return 'CropPhotoDto(imagePath: $imagePath, selectedRatio: $selectedRatio, prompt: $prompt)';
 }
 
 
@@ -249,7 +251,7 @@ abstract mixin class _$CropPhotoDtoCopyWith<$Res> implements $CropPhotoDtoCopyWi
   factory _$CropPhotoDtoCopyWith(_CropPhotoDto value, $Res Function(_CropPhotoDto) _then) = __$CropPhotoDtoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'image_path') String imagePath,@JsonKey(name: 'selected_ratio') String selectedRatio
+@JsonKey(name: 'image_path') String imagePath,@JsonKey(name: 'selected_ratio') String selectedRatio, String? prompt
 });
 
 
@@ -266,11 +268,12 @@ class __$CropPhotoDtoCopyWithImpl<$Res>
 
 /// Create a copy of CropPhotoDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? imagePath = null,Object? selectedRatio = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? imagePath = null,Object? selectedRatio = null,Object? prompt = freezed,}) {
   return _then(_CropPhotoDto(
 imagePath: null == imagePath ? _self.imagePath : imagePath // ignore: cast_nullable_to_non_nullable
 as String,selectedRatio: null == selectedRatio ? _self.selectedRatio : selectedRatio // ignore: cast_nullable_to_non_nullable
-as String,
+as String,prompt: freezed == prompt ? _self.prompt : prompt // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

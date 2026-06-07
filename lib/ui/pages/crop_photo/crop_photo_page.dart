@@ -7,25 +7,40 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:vnasa/lib.dart';
 
+class CropPhotoPageArguments {
+  final AlbumPhotoDto photo;
+  final SelectPhotoPageArguments? flowArguments;
+
+  CropPhotoPageArguments({required this.photo, this.flowArguments});
+}
+
 class CropPhotoPage extends StatelessWidget {
   static const routeName = '/crop-photo';
-  final AlbumPhotoDto photo;
+  final CropPhotoPageArguments arguments;
 
-  const CropPhotoPage({super.key, required this.photo});
+  const CropPhotoPage({super.key, required this.arguments});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => GetIt.instance.get<CropPhotoCubit>(),
-      child: CropPhotoView(photo: photo),
+      child: CropPhotoView(
+        photo: arguments.photo,
+        flowArguments: arguments.flowArguments,
+      ),
     );
   }
 }
 
 class CropPhotoView extends StatefulWidget {
   final AlbumPhotoDto photo;
+  final SelectPhotoPageArguments? flowArguments;
 
-  const CropPhotoView({super.key, required this.photo});
+  const CropPhotoView({
+    super.key,
+    required this.photo,
+    this.flowArguments,
+  });
 
   @override
   State<CropPhotoView> createState() => _CropPhotoViewState();
@@ -169,7 +184,11 @@ class _CropPhotoViewState extends State<CropPhotoView> {
         switch (draggedHandle) {
           case _HandleType.bottomRight:
             double maxWidth = (containerHeight - _top) * aspect;
-            double allowedWidth = _clamp(containerWidth - _left, minSize, maxWidth);
+            double allowedWidth = _clamp(
+              containerWidth - _left,
+              minSize,
+              maxWidth,
+            );
             double newWidth = _clamp(_width + dx, minSize, allowedWidth);
             _width = newWidth;
             _height = newWidth / aspect;
@@ -186,7 +205,11 @@ class _CropPhotoViewState extends State<CropPhotoView> {
 
           case _HandleType.topRight:
             double maxWidth = (_top + _height) * aspect;
-            double allowedWidth = _clamp(containerWidth - _left, minSize, maxWidth);
+            double allowedWidth = _clamp(
+              containerWidth - _left,
+              minSize,
+              maxWidth,
+            );
             double newWidth = _clamp(_width + dx, minSize, allowedWidth);
             double newHeight = newWidth / aspect;
             _top = _top + (_height - newHeight);
@@ -206,7 +229,10 @@ class _CropPhotoViewState extends State<CropPhotoView> {
             break;
 
           case _HandleType.top:
-            double maxHorizontalSpan = min(_left, containerWidth - _left - _width);
+            double maxHorizontalSpan = min(
+              _left,
+              containerWidth - _left - _width,
+            );
             double maxWidthLimit = _width + 2 * maxHorizontalSpan;
             double maxHeight = min(_top + _height, maxWidthLimit / aspect);
             double newHeight = _clamp(_height - dy, minSize, maxHeight);
@@ -218,9 +244,15 @@ class _CropPhotoViewState extends State<CropPhotoView> {
             break;
 
           case _HandleType.bottom:
-            double maxHorizontalSpan = min(_left, containerWidth - _left - _width);
+            double maxHorizontalSpan = min(
+              _left,
+              containerWidth - _left - _width,
+            );
             double maxWidthLimit = _width + 2 * maxHorizontalSpan;
-            double maxHeight = min(containerHeight - _top, maxWidthLimit / aspect);
+            double maxHeight = min(
+              containerHeight - _top,
+              maxWidthLimit / aspect,
+            );
             double newHeight = _clamp(_height + dy, minSize, maxHeight);
             double newWidth = newHeight * aspect;
             _left = _left - (newWidth - _width) / 2;
@@ -229,7 +261,10 @@ class _CropPhotoViewState extends State<CropPhotoView> {
             break;
 
           case _HandleType.left:
-            double maxVerticalSpan = min(_top, containerHeight - _top - _height);
+            double maxVerticalSpan = min(
+              _top,
+              containerHeight - _top - _height,
+            );
             double maxHeightLimit = _height + 2 * maxVerticalSpan;
             double maxWidth = min(_left + _width, maxHeightLimit * aspect);
             double newWidth = _clamp(_width - dx, minSize, maxWidth);
@@ -241,9 +276,15 @@ class _CropPhotoViewState extends State<CropPhotoView> {
             break;
 
           case _HandleType.right:
-            double maxVerticalSpan = min(_top, containerHeight - _top - _height);
+            double maxVerticalSpan = min(
+              _top,
+              containerHeight - _top - _height,
+            );
             double maxHeightLimit = _height + 2 * maxVerticalSpan;
-            double maxWidth = min(containerWidth - _left, maxHeightLimit * aspect);
+            double maxWidth = min(
+              containerWidth - _left,
+              maxHeightLimit * aspect,
+            );
             double newWidth = _clamp(_width + dx, minSize, maxWidth);
             double newHeight = newWidth / aspect;
             _top = _top - (newHeight - _height) / 2;
@@ -300,11 +341,7 @@ class _CropPhotoViewState extends State<CropPhotoView> {
       onPanUpdate: (details) {
         onDrag(details.delta.dx, details.delta.dy);
       },
-      child: Container(
-        width: width,
-        height: height,
-        color: Colors.transparent,
-      ),
+      child: Container(width: width, height: height, color: Colors.transparent),
     );
   }
 
@@ -459,7 +496,10 @@ class _CropPhotoViewState extends State<CropPhotoView> {
               },
               child: Container(
                 decoration: BoxDecoration(
-                  border: Border.all(color: const Color(0xFF8D38FD), width: 2.r),
+                  border: Border.all(
+                    color: const Color(0xFF8D38FD),
+                    width: 2.r,
+                  ),
                 ),
                 child: Stack(
                   children: [
@@ -657,139 +697,9 @@ class _CropPhotoViewState extends State<CropPhotoView> {
     );
   }
 
-  Widget _buildCroppedResultPreview() {
-    final double containerWidth = 335.w;
-    final double containerHeight = 400.h;
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16.r),
-      child: Container(
-        height: 240.h,
-        width: double.infinity,
-        color: const Color(0xFFF2F2F7),
-        alignment: Alignment.center,
-        child: FittedBox(
-          fit: BoxFit.contain,
-          child: SizedBox(
-            width: _width,
-            height: _height,
-            child: ClipRect(
-              child: Stack(
-                children: [
-                  Positioned(
-                    left: -_left,
-                    top: -_top,
-                    width: containerWidth,
-                    height: containerHeight,
-                    child: widget.photo.imageUrl.startsWith('http')
-                        ? Image.network(
-                            widget.photo.imageUrl,
-                            fit: BoxFit.cover,
-                          )
-                        : Image.file(
-                            File(widget.photo.imageUrl),
-                            fit: BoxFit.cover,
-                          ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _showSuccessDialog(BuildContext context, String imageUrl) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24.r),
-          ),
-          backgroundColor: Colors.white,
-          child: Padding(
-            padding: EdgeInsets.all(20.w),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  S.of(dialogContext).crop_photo_success_title,
-                  style: TextStyle(
-                    fontFamily: 'YuGothic',
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xFF19191A),
-                  ),
-                ),
-                SizedBox(height: 16.h),
-                _buildCroppedResultPreview(),
-                SizedBox(height: 20.h),
-                Text(
-                  S.of(dialogContext).crop_photo_success_message,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: 'YuGothic',
-                    fontSize: 14.sp,
-                    color: const Color(0xFF5B5B5F),
-                  ),
-                ),
-                SizedBox(height: 24.h),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.popUntil(
-                      dialogContext,
-                      ModalRoute.withName(HomePage.routeName),
-                    );
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(vertical: 12.h),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF8D38FD),
-                      borderRadius: BorderRadius.circular(100.r),
-                    ),
-                    child: Text(
-                      'Back to Home',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'YuGothic',
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<CropPhotoCubit, CropPhotoState>(
-      listener: (context, state) {
-        state.maybeWhen(
-          success: (_, generatedImageUrl) {
-            _showSuccessDialog(context, generatedImageUrl);
-          },
-          error: (_, message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(message),
-                backgroundColor: Colors.redAccent,
-              ),
-            );
-          },
-          orElse: () {},
-        );
-      },
+    return BlocBuilder<CropPhotoCubit, CropPhotoState>(
       builder: (context, state) {
         final currentRatio = state.selectedRatio;
         final isLoading = state.maybeWhen(
@@ -809,7 +719,10 @@ class _CropPhotoViewState extends State<CropPhotoView> {
               children: [
                 // Header (Back + Title)
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                    vertical: 16.h,
+                  ),
                   child: Row(
                     children: [
                       GestureDetector(
@@ -851,7 +764,10 @@ class _CropPhotoViewState extends State<CropPhotoView> {
 
                 // Scale Ratio Selector
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 20.w,
+                    vertical: 16.h,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -890,9 +806,36 @@ class _CropPhotoViewState extends State<CropPhotoView> {
                     onTap: isLoading
                         ? null
                         : () {
-                            context
-                                .read<CropPhotoCubit>()
-                                .generateCroppedPhoto(widget.photo.imageUrl);
+                            final flowArgs = widget.flowArguments;
+                            final flowType = flowArgs?.flowType ?? 'ai_prompt';
+                            final prompt = flowArgs?.initialPrompt ?? '';
+
+                            if (flowType == 'ai_prompt') {
+                              Navigator.pushNamed(
+                                context,
+                                AIPromptInputPage.routeName,
+                                arguments: AIPromptInputPageArguments(
+                                  imageUrl: widget.photo.imageUrl,
+                                  selectedRatio: currentRatio,
+                                  cubit: context.read<CropPhotoCubit>(),
+                                ),
+                              );
+                            } else {
+                              Navigator.pushNamed(
+                                context,
+                                ProcessingPage.routeName,
+                                arguments: ProcessingPageArguments(
+                                  imageUrl: widget.photo.imageUrl,
+                                  cubit: context.read<CropPhotoCubit>(),
+                                  prompt: prompt,
+                                  flowType: flowType,
+                                ),
+                              );
+                              context.read<CropPhotoCubit>().generateCroppedPhoto(
+                                    widget.photo.imageUrl,
+                                    prompt: prompt,
+                                  );
+                            }
                           },
                     child: Container(
                       height: 52.h,
@@ -904,7 +847,9 @@ class _CropPhotoViewState extends State<CropPhotoView> {
                         borderRadius: BorderRadius.circular(100.r),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF8D38FD).withValues(alpha: 0.2),
+                            color: const Color(
+                              0xFF8D38FD,
+                            ).withValues(alpha: 0.2),
                             offset: const Offset(0, 4),
                             blurRadius: 8.r,
                           ),
@@ -922,29 +867,14 @@ class _CropPhotoViewState extends State<CropPhotoView> {
                                   ),
                                 ),
                               )
-                            : Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  SvgPicture.asset(
-                                    Assets.icons.enhance,
-                                    width: 18.w,
-                                    height: 18.h,
-                                    colorFilter: const ColorFilter.mode(
-                                      Colors.white,
-                                      BlendMode.srcIn,
-                                    ),
-                                  ),
-                                  SizedBox(width: 8.w),
-                                  Text(
-                                    S.of(context).crop_photo_generate,
-                                    style: TextStyle(
-                                      fontFamily: 'YuGothic',
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
+                            : Text(
+                                S.of(context).select_photo_next,
+                                style: TextStyle(
+                                  fontFamily: 'YuGothic',
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
                               ),
                       ),
                     ),

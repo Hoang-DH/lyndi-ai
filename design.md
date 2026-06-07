@@ -42,13 +42,32 @@ The app navigates between screens registered dynamically inside [main_navigator.
   - `HomePage` acts as a bottom tab scaffold housing an `IndexedStack` to transition between main pages:
     - Index 0: `HomeView` (Core dashboard)
     - Index 1: `Video Gen Page` (Placeholder)
-    - Index 2: `Gallery Page` (Placeholder)
+    - Index 2: `GalleryView` (AI-generated image gallery)
     - Index 3: `AI Prompt Page` (Placeholder)
   - **Custom Widgets**:
     - `HomeAppBar`: Logo header, PRO badge with metallic gradient, and sidebar hamburger action.
     - `HomeCategoryTabs`: State-controlled quick action grid (collapsible/expandable rows of category prompts).
     - `StyleSection`: Horizontal category lists with a header containing a "More →" navigational button.
     - `HomeBottomNav`: Custom bottom tab bar with elevated drop-shadows.
+
+### B. Video Gen Screen
+- **Figma Frame Node**: [1-5169](https://www.figma.com/design/DQVOqTLRzJ1OWRxAglec8p/Graduation-Thesis?node-id=1-5169)
+- **Route**: Bottom tab index 1 (`VideoGenPage`, embedded in `HomePage`)
+- **State Management**: `VideoGenCubit` / `VideoGenState` (Freezed) backed by `VideoGenApiService`
+- **Structure**:
+  - `VideoGenPage` wraps a `BlocProvider` that creates and immediately loads `VideoGenCubit`.
+  - **Header**: Custom app bar containing "Video Gen" page title, a premium purple-to-blue gradient PRO badge, and a hamburger menu icon.
+  - **Content**: Vertically scrollable `ListView` of `_VideoGenSection` widgets, each containing:
+    - A bold section title (e.g. "Danceboo", "Trending", "Memory").
+    - A horizontally scrollable `ListView` of portrait-format `_VideoGenCard` widgets.
+  - **Video Card**: Portrait card (`140.w × 220.h`), `ClipRRect(16.r)`, with:
+    - Network thumbnail image as background with loading/error fallback (dark placeholder).
+    - A `LinearGradient` dark overlay on the bottom half.
+    - A rounded dark pill label (`Color(0xCC1A1A1A)`) at the bottom with the video title in white.
+  - **States**:
+    - `initial` / `loading`: Centered brand-purple `CircularProgressIndicator`.
+    - `success`: Scrollable sections grid.
+    - `error`: Centered error message and Retry pill button.
 
 ### B. Style List Screen
 - **Figma Frame Node**: [1-4533](https://www.figma.com/design/DQVOqTLRzJ1OWRxAglec8p/Graduation-Thesis?node-id=1-4533)
@@ -94,8 +113,63 @@ The app navigates between screens registered dynamically inside [main_navigator.
       - Resizing: Dragging from the 4 corner handles (purple circles) or the 4 side handles (transparent borders) resizes the crop box. Resizing scales freeform by default and is locked proportionally when an aspect ratio is selected.
       - Translation: Dragging anywhere inside the crop box (the rule-of-thirds grid area) translates the entire viewport box (`left`/`top` offsets), strictly clamped to prevent moving outside the image boundaries.
     - **Ratio Selectors**: Selectable aspect ratio cards (1:1, 3:4, 9:16, 2:3) with active brand purple borders. No ratio card is selected initially.
-    - **Generate CTA Button**: Purple pill button with a sparkle icon. Shows a loading spinner during simulated generation, and displays a custom success popup modal on completion.
+    - **Generate CTA Button**: Purple pill button with a sparkle icon. Tapping it navigates to the `ProcessingPage` and triggers the generate API call simultaneously.
     - **Success Modal**: Renders a card containing the actual cropped portion of the selected photo, dynamically scaled and rendered using a custom positioned alignment translation Stack.
+
+### F. Processing Screen
+- **Figma Frame Node**: [1-4765](https://www.figma.com/design/DQVOqTLRzJ1OWRxAglec8p/Graduation-Thesis?node-id=1-4765)
+- **Route**: `ProcessingPage.routeName` (`/processing`)
+- **Structure**:
+  - Pushed from `CropPhotoPage` when the user taps Generate (receives `String imageUrl` argument).
+  - **Layout**:
+    - **Header**: Back button (`back.svg`) and bold "Processing" page title.
+    - **Image with Overlay**: The user's selected photo rendered full-width (`335.w`) in a `ClipRRect` (`20.r`) with `AspectRatio(335/402)`. A 50% black overlay (`Color(0x80000000)`) is applied on top to dim the image.
+    - **Loader**: Centered on the overlay — a pulsing 4-pointed sparkle drawn via `CustomPainter` (`_SparklePainter`) in brand purple/violet (`Color(0xFF7B61FF)`), animated with an opacity pulse loop using `AnimationController` (1400 ms, repeat reverse).
+    - **Loading Text**: `"The AI is working its magic ..."` in bold white `YuGothic 16sp` centered below the sparkle.
+
+### G. Result Screen
+- **Figma Frame Node**: [1-5026](https://www.figma.com/design/DQVOqTLRzJ1OWRxAglec8p/Graduation-Thesis?node-id=1-5026)
+- **Route**: `ResultPage.routeName` (`/result`)
+- **Structure**:
+  - Pushed from `ProcessingPage` when generation completes successfully (receives `ResultPageArguments` parameters).
+  - **Layout**:
+    - **Header**: Back button alongside a purple "Done" button.
+    - **Viewport Container**: Sized image preview (`335.w` x `402.h`) clipped with rounded corners (`20.r`), displaying either the original image or generated image depending on comparison state.
+    - **Comparison Overlay (Flip Button)**: Floating circular container (`40.w` x `40.h`) at the bottom-right corner of the image with a custom flip SVG icon. Tapping it toggles comparison view with a fade transition.
+
+---
+
+### H. Gallery Screen
+- **Figma Frame Node**: [1-5654](https://www.figma.com/design/DQVOqTLRzJ1OWRxAglec8p/Graduation-Thesis?node-id=1-5654)
+- **Route**: Bottom tab index 2 (`GalleryView`, embedded in `HomePage`)
+- **State Management**: `GalleryCubit` / `GalleryState` (Freezed) backed by `GalleryApiService` → `GET /v1/images`
+- **Structure**:
+  - `GalleryView` wraps a `BlocProvider` that creates and immediately loads `GalleryCubit`.
+  - **Header**: Bold `gallery_title` ("Gallery") with pastel purple gradient backdrop (matches Home).
+  - **Grid**: 2-column `GridView.builder` with `childAspectRatio: 155/200`, gap `12.w`/`12.h`, supporting pull-to-refresh via `RefreshIndicator`.
+  - **States**:
+    - `initial` / `loading`: Centered brand-purple `CircularProgressIndicator`.
+    - `success (images empty)`: `_EmptyView` — rounded icon container + `gallery_empty_message` i18n text.
+    - `success (images present)`: `_GalleryGrid` with `_GalleryCard` items.
+    - `error`: `_ErrorView` with message text and a Retry pill button that re-triggers `loadImages()`.
+  - **Custom Widgets**:
+    - `_GalleryCard`: `ClipRRect(16.r)` network image card with `loadingBuilder`, `errorBuilder`, and a subtle bottom-fade gradient overlay.
+
+---
+
+### I. AI Prompt Screen
+- **Figma Frame Node**: [1-4405](https://www.figma.com/design/DQVOqTLRzJ1OWRxAglec8p/Graduation-Thesis?node-id=1-4405)
+- **Route**: Bottom tab index 3 (`AIPromptPage`, embedded in `HomePage`)
+- **State Management**: `AIPromptCubit` / `AIPromptState` (Freezed) backed by `AIPromptApiService`
+- **Structure**:
+  - `AIPromptPage` wraps a `BlocProvider` that creates and loads `AIPromptCubit`.
+  - **Header**: Custom app bar containing "AI Prompt" page title, a premium golden gradient PRO badge, and a hamburger menu.
+  - **Dashed Select Container**: Rounded dashed/dotted container allowing users to click "+ Add new photo" to select/crop a photo, leading to the selection flow (`SelectPhotoPage`).
+  - **Grid**: 2-column `GridView.builder` of custom prompt cards featuring style categories (Sunset, Cartoon, Animal, Chibi).
+  - **States**:
+    - `initial` / `loading`: Centered brand-purple `CircularProgressIndicator`.
+    - `success`: Displays the scrollable style grid, complete with cover images, titles, descriptions, and diagonal arrow action triggers.
+    - `error`: Centered error message alongside a Retry pill button.
 
 ---
 
@@ -120,6 +194,7 @@ All vector icons inside the Figma thesis file are downloaded as SVGs, registered
 | `ai_background.svg` | Category Icons | Category Quick-tab: AI Background swap utility |
 | `diamond.svg` | Core Icons | PRO membership badge logo |
 | `menu.svg` | Core Icons | Hamburger header sidebar drawer toggle |
+| `flip.svg` | Core Icons / Result | Toggles display between original cropped image and AI-generated image |
 
 ---
 
@@ -133,16 +208,19 @@ lib/
 │   ├── base_models/             # Common API exception handlers / base structures
 │   ├── home/                    # home_dto.dart (StyleCardDto, StyleSectionDto)
 │   ├── select_photo/            # album_photo_dto.dart
+│   ├── ai_prompt/               # ai_prompt_dto.dart (Sunset, Cartoon, Animal, Chibi)
 │   └── models.dart              # Global DTOs barrel export
 ├── services/                    # Api Services
 │   ├── home_api_service.dart    # HomeApiService abstract interface + mock data implementation
 │   ├── select_photo_api_service.dart # SelectPhotoApiService implementation
+│   ├── ai_prompt_api_service.dart # AIPromptApiService abstract interface + mock implementation
 │   └── services.dart            # Global services barrel export
 ├── logic/
 │   ├── cubits/                  # BLoC State Management Cubits
 │   │   ├── home/                # HomeCubit & HomeState
 │   │   ├── style_list/          # StyleListCubit & StyleListState
 │   │   ├── select_photo/        # SelectPhotoCubit & SelectPhotoState
+│   │   ├── ai_prompt/           # AIPromptCubit & AIPromptState
 │   │   └── cubits.dart          # Global cubits barrel export
 │   └── logic.dart               # Logic module barrel export
 ├── navigation/                  # Application routing
@@ -157,6 +235,8 @@ lib/
     │   ├── style_list/          # style_list_page.dart
     │   ├── style_detail/        # style_detail_page.dart
     │   ├── select_photo/        # select_photo_page.dart
+    │   ├── ai_prompt/           # ai_prompt_page.dart
+    │   ├── result/              # result_page.dart
     │   └── pages.dart           # Pages module barrel export
     └── widgets/                 # Reusable layout widgets
 ```

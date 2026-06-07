@@ -9,7 +9,7 @@ class CropPhotoCubit extends Cubit<CropPhotoState> {
   final CropPhotoApiService cropPhotoApiService;
 
   CropPhotoCubit({required this.cropPhotoApiService})
-      : super(const CropPhotoState.initial(selectedRatio: 'free'));
+    : super(const CropPhotoState.initial(selectedRatio: 'free'));
 
   void changeRatio(String ratio) {
     emit(
@@ -20,16 +20,14 @@ class CropPhotoCubit extends Cubit<CropPhotoState> {
           selectedRatio: ratio,
           generatedImageUrl: generatedImageUrl,
         ),
-        error: (_, message) => CropPhotoState.error(
-          selectedRatio: ratio,
-          message: message,
-        ),
+        error: (_, message) =>
+            CropPhotoState.error(selectedRatio: ratio, message: message),
         orElse: () => CropPhotoState.initial(selectedRatio: ratio),
       ),
     );
   }
 
-  Future<void> generateCroppedPhoto(String imagePath) async {
+  Future<void> generateCroppedPhoto(String imagePath, {String? prompt}) async {
     final currentRatio = state.selectedRatio;
     emit(CropPhotoState.loading(selectedRatio: currentRatio));
 
@@ -37,6 +35,7 @@ class CropPhotoCubit extends Cubit<CropPhotoState> {
       final cropSettings = CropPhotoDto(
         imagePath: imagePath,
         selectedRatio: currentRatio,
+        prompt: prompt,
       );
       final resultUrl = await cropPhotoApiService.generatePhoto(cropSettings);
       emit(

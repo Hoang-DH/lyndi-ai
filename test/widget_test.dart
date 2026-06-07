@@ -74,4 +74,38 @@ void main() {
       await tester.pumpAndSettle();
     },
   );
+
+  testWidgets('ResultPage renders original/generated images and done button', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1.0;
+
+    final mockArgs = ResultPageArguments(
+      originalImageUrl:
+          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100',
+      generatedImageUrl:
+          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
+    );
+
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) {
+          return MaterialApp(
+            supportedLocales: S.delegate.supportedLocales,
+            localizationsDelegates: const [S.delegate],
+            onGenerateRoute: MainRoute.onGenerateRoute,
+            home: ResultPage(arguments: mockArgs),
+          );
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Verify Done button renders and localized text exists
+    expect(find.text('Done'), findsOneWidget);
+  });
 }

@@ -22,6 +22,15 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "ai_prompt_add_photo": MessageLookupByLibrary.simpleMessage(
+      "Add new photo",
+    ),
+    "ai_prompt_enhance_prompt": MessageLookupByLibrary.simpleMessage(
+      "Enhance Prompt",
+    ),
+    "ai_prompt_enter_placeholder": MessageLookupByLibrary.simpleMessage(
+      "Enter your creative edit idea here",
+    ),
     "crop_photo_generate": MessageLookupByLibrary.simpleMessage("Generate"),
     "crop_photo_select_scale": MessageLookupByLibrary.simpleMessage(
       "Select the area scale",
@@ -31,6 +40,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "crop_photo_success_title": MessageLookupByLibrary.simpleMessage("Success"),
     "crop_photo_title": MessageLookupByLibrary.simpleMessage("Crop"),
+    "gallery_empty_message": MessageLookupByLibrary.simpleMessage(
+      "Your AI-generated images will appear here.\nCreate something amazing!",
+    ),
+    "gallery_explore": MessageLookupByLibrary.simpleMessage("Explore"),
+    "gallery_nothing_here": MessageLookupByLibrary.simpleMessage(
+      "Nothing here yet!",
+    ),
+    "gallery_tab_photo": MessageLookupByLibrary.simpleMessage("Photo"),
+    "gallery_tab_video": MessageLookupByLibrary.simpleMessage("Video"),
+    "gallery_title": MessageLookupByLibrary.simpleMessage("Gallery"),
     "hello_world": MessageLookupByLibrary.simpleMessage("Hello World"),
     "home_page": MessageLookupByLibrary.simpleMessage("Home Page"),
     "home_section_more": MessageLookupByLibrary.simpleMessage("More"),
@@ -51,6 +70,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "nav_home": MessageLookupByLibrary.simpleMessage("Home"),
     "nav_video_gen": MessageLookupByLibrary.simpleMessage("Video Gen"),
     "no_data": MessageLookupByLibrary.simpleMessage("No data"),
+    "processing_message": MessageLookupByLibrary.simpleMessage(
+      "The AI is working its magic ...",
+    ),
+    "processing_title": MessageLookupByLibrary.simpleMessage("Processing"),
+    "result_actions_download": MessageLookupByLibrary.simpleMessage("Download"),
+    "result_actions_download_error": MessageLookupByLibrary.simpleMessage(
+      "Failed to save image",
+    ),
+    "result_actions_download_success": MessageLookupByLibrary.simpleMessage(
+      "Saved to gallery!",
+    ),
+    "result_actions_downloading": MessageLookupByLibrary.simpleMessage(
+      "Saving to gallery...",
+    ),
+    "result_actions_share": MessageLookupByLibrary.simpleMessage("Share"),
+    "result_actions_success": MessageLookupByLibrary.simpleMessage(
+      "Successfully!!!",
+    ),
+    "result_done": MessageLookupByLibrary.simpleMessage("Done"),
+    "result_save": MessageLookupByLibrary.simpleMessage("Save"),
     "select_photo_all_albums": MessageLookupByLibrary.simpleMessage(
       "All albums",
     ),

@@ -283,6 +283,166 @@ class S {
       args: [],
     );
   }
+
+  /// `Processing`
+  String get processing_title {
+    return Intl.message(
+      'Processing',
+      name: 'processing_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The AI is working its magic ...`
+  String get processing_message {
+    return Intl.message(
+      'The AI is working its magic ...',
+      name: 'processing_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get result_done {
+    return Intl.message('Done', name: 'result_done', desc: '', args: []);
+  }
+
+  /// `Save`
+  String get result_save {
+    return Intl.message('Save', name: 'result_save', desc: '', args: []);
+  }
+
+  /// `Successfully!!!`
+  String get result_actions_success {
+    return Intl.message(
+      'Successfully!!!',
+      name: 'result_actions_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download`
+  String get result_actions_download {
+    return Intl.message(
+      'Download',
+      name: 'result_actions_download',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share`
+  String get result_actions_share {
+    return Intl.message(
+      'Share',
+      name: 'result_actions_share',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saving to gallery...`
+  String get result_actions_downloading {
+    return Intl.message(
+      'Saving to gallery...',
+      name: 'result_actions_downloading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved to gallery!`
+  String get result_actions_download_success {
+    return Intl.message(
+      'Saved to gallery!',
+      name: 'result_actions_download_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to save image`
+  String get result_actions_download_error {
+    return Intl.message(
+      'Failed to save image',
+      name: 'result_actions_download_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gallery`
+  String get gallery_title {
+    return Intl.message('Gallery', name: 'gallery_title', desc: '', args: []);
+  }
+
+  /// `Your AI-generated images will appear here.\nCreate something amazing!`
+  String get gallery_empty_message {
+    return Intl.message(
+      'Your AI-generated images will appear here.\nCreate something amazing!',
+      name: 'gallery_empty_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing here yet!`
+  String get gallery_nothing_here {
+    return Intl.message(
+      'Nothing here yet!',
+      name: 'gallery_nothing_here',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Explore`
+  String get gallery_explore {
+    return Intl.message('Explore', name: 'gallery_explore', desc: '', args: []);
+  }
+
+  /// `Photo`
+  String get gallery_tab_photo {
+    return Intl.message('Photo', name: 'gallery_tab_photo', desc: '', args: []);
+  }
+
+  /// `Video`
+  String get gallery_tab_video {
+    return Intl.message('Video', name: 'gallery_tab_video', desc: '', args: []);
+  }
+
+  /// `Add new photo`
+  String get ai_prompt_add_photo {
+    return Intl.message(
+      'Add new photo',
+      name: 'ai_prompt_add_photo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enhance Prompt`
+  String get ai_prompt_enhance_prompt {
+    return Intl.message(
+      'Enhance Prompt',
+      name: 'ai_prompt_enhance_prompt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your creative edit idea here`
+  String get ai_prompt_enter_placeholder {
+    return Intl.message(
+      'Enter your creative edit idea here',
+      name: 'ai_prompt_enter_placeholder',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

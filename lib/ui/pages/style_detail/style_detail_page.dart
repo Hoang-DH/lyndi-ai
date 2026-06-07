@@ -113,7 +113,14 @@ class StyleDetailPage extends StatelessWidget {
                     // "Choose Style" Action Button
                     GestureDetector(
                       onTap: () {
-                        Navigator.pushNamed(context, SelectPhotoPage.routeName);
+                        Navigator.pushNamed(
+                          context,
+                          SelectPhotoPage.routeName,
+                          arguments: SelectPhotoPageArguments(
+                            flowType: 'style',
+                            initialPrompt: item.title,
+                          ),
+                        );
                       },
                       child: Container(
                         width: 335.w,

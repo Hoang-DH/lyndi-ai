@@ -1,5 +1,6 @@
 import 'package:vnasa/lib.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 
 class MainRoute {
@@ -40,9 +41,49 @@ class MainRoute {
           settings: settings,
         );
       case CropPhotoPage.routeName:
-        final selectedPhoto = settings.arguments as AlbumPhotoDto;
+        final args = settings.arguments as CropPhotoPageArguments;
         return MaterialPageRoute(
-          builder: (context) => CropPhotoPage(photo: selectedPhoto),
+          builder: (context) => CropPhotoPage(arguments: args),
+          settings: settings,
+        );
+      case AIPromptInputPage.routeName:
+        final args = settings.arguments as AIPromptInputPageArguments;
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider.value(
+            value: args.cubit,
+            child: AIPromptInputPage(
+              imageUrl: args.imageUrl,
+              selectedRatio: args.selectedRatio,
+            ),
+          ),
+          settings: settings,
+        );
+      case ProcessingPage.routeName:
+        final args = settings.arguments as ProcessingPageArguments;
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider.value(
+            value: args.cubit,
+            child: ProcessingPage(
+              imageUrl: args.imageUrl,
+              prompt: args.prompt,
+              flowType: args.flowType,
+            ),
+          ),
+          settings: settings,
+        );
+      case ResultPage.routeName:
+        final args = settings.arguments as ResultPageArguments;
+        return MaterialPageRoute(
+          builder: (context) => ResultPage(arguments: args),
+          settings: settings,
+        );
+      case ResultActionsPage.routeName:
+        final args = settings.arguments as ResultPageArguments;
+        return MaterialPageRoute(
+          builder: (context) => BlocProvider<ResultCubit>(
+            create: (context) => GetIt.instance.get<ResultCubit>(),
+            child: ResultActionsPage(arguments: args),
+          ),
           settings: settings,
         );
       default:

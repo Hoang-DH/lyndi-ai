@@ -24,8 +24,14 @@ class Oauth2Interceptor extends QueuedInterceptorsWrapper {
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    options.connectTimeout = const Duration(seconds: 30);
-    options.receiveTimeout = const Duration(seconds: 30);
+    if (options.connectTimeout == null ||
+        options.connectTimeout == Duration.zero) {
+      options.connectTimeout = const Duration(seconds: 30);
+    }
+    if (options.receiveTimeout == null ||
+        options.receiveTimeout == Duration.zero) {
+      options.receiveTimeout = const Duration(seconds: 30);
+    }
 
     // Check if user login or not. If not will call handler.next(options) to continue
     if (tokenProvider.currentValue == null) {

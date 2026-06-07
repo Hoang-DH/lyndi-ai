@@ -16,18 +16,18 @@ class SelectPhotoCubit extends Cubit<SelectPhotoState> {
     try {
       final photos = await selectPhotoApiService.getPhotos();
       // By default, select the first album photo (id starts with 'album_') if available
-      String? defaultSelectedId;
+      final List<String> defaultSelectedIds = [];
       final firstAlbumPhoto = photos.where((p) => !p.isTemplate).firstOrNull;
       if (firstAlbumPhoto != null) {
-        defaultSelectedId = firstAlbumPhoto.id;
+        defaultSelectedIds.add(firstAlbumPhoto.id);
       } else if (photos.isNotEmpty) {
-        defaultSelectedId = photos.first.id;
+        defaultSelectedIds.add(photos.first.id);
       }
 
       emit(
         SelectPhotoState.success(
           photos: photos,
-          selectedPhotoId: defaultSelectedId,
+          selectedPhotoIds: defaultSelectedIds,
         ),
       );
     } catch (error) {
@@ -41,9 +41,18 @@ class SelectPhotoCubit extends Cubit<SelectPhotoState> {
 
   void selectPhoto(String photoId) {
     state.maybeWhen(
-      success: (photos, _) {
+      success: (photos, selectedPhotoIds) {
+        final newSelection = List<String>.from(selectedPhotoIds);
+        if (newSelection.contains(photoId)) {
+          newSelection.remove(photoId);
+        } else {
+          newSelection.add(photoId);
+        }
         emit(
-          SelectPhotoState.success(photos: photos, selectedPhotoId: photoId),
+          SelectPhotoState.success(
+            photos: photos,
+            selectedPhotoIds: newSelection,
+          ),
         );
       },
       orElse: () {},
@@ -52,11 +61,11 @@ class SelectPhotoCubit extends Cubit<SelectPhotoState> {
 
   void addPhoto(AlbumPhotoDto photo) {
     state.maybeWhen(
-      success: (photos, _) {
+      success: (photos, selectedPhotoIds) {
         emit(
           SelectPhotoState.success(
             photos: [photo, ...photos],
-            selectedPhotoId: photo.id,
+            selectedPhotoIds: [...selectedPhotoIds, photo.id],
           ),
         );
       },

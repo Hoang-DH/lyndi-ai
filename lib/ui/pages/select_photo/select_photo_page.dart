@@ -7,7 +7,16 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:photo_manager/photo_manager.dart';
+import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 import 'package:vnasa/lib.dart';
+
+class SelectPhotoPageArguments {
+  final String flowType; // 'ai_prompt', 'style', 'video_gen', etc.
+  final String? initialPrompt;
+
+  SelectPhotoPageArguments({required this.flowType, this.initialPrompt});
+}
 
 class SelectPhotoPage extends StatelessWidget {
   static const routeName = '/select-photo';
@@ -16,15 +25,17 @@ class SelectPhotoPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)?.settings.arguments as SelectPhotoPageArguments?;
     return BlocProvider(
       create: (context) => GetIt.instance.get<SelectPhotoCubit>()..loadPhotos(),
-      child: const SelectPhotoView(),
+      child: SelectPhotoView(flowArguments: args),
     );
   }
 }
 
 class SelectPhotoView extends StatefulWidget {
-  const SelectPhotoView({super.key});
+  final SelectPhotoPageArguments? flowArguments;
+  const SelectPhotoView({super.key, this.flowArguments});
 
   @override
   State<SelectPhotoView> createState() => _SelectPhotoViewState();
@@ -72,14 +83,20 @@ class _SelectPhotoViewState extends State<SelectPhotoView> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Cancel', style: TextStyle(color: Color(0xFF5B5B5F))),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(color: Color(0xFF5B5B5F)),
+              ),
             ),
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
                 openAppSettings();
               },
-              child: const Text('Settings', style: TextStyle(color: Color(0xFF8D38FD))),
+              child: const Text(
+                'Settings',
+                style: TextStyle(color: Color(0xFF8D38FD)),
+              ),
             ),
           ],
         ),
@@ -146,23 +163,40 @@ class _SelectPhotoViewState extends State<SelectPhotoView> {
                   // Next Action Button
                   BlocBuilder<SelectPhotoCubit, SelectPhotoState>(
                     builder: (context, state) {
-                      final selectedPhotoId = state.maybeWhen(
-                        success: (_, selectedPhotoId) => selectedPhotoId,
-                        orElse: () => null,
+                      final selectedPhotoIds = state.maybeWhen(
+                        success: (_, selectedPhotoIds) => selectedPhotoIds,
+                        orElse: () => <String>[],
                       );
 
+                      final isNotEmpty = selectedPhotoIds.isNotEmpty;
+
                       return GestureDetector(
-                        onTap: selectedPhotoId != null
-                            ? () {
+                        onTap: isNotEmpty
+                            ? () async {
                                 final selectedPhoto = state.maybeWhen(
-                                  success: (photos, _) => photos.firstWhere((p) => p.id == selectedPhotoId),
+                                  success: (photos, _) => photos
+                                      .where(
+                                        (p) => selectedPhotoIds.contains(p.id),
+                                      )
+                                      .firstOrNull,
                                   orElse: () => null,
                                 );
                                 if (selectedPhoto != null) {
+                                  AlbumPhotoDto photoToPass = selectedPhoto;
+                                  if (selectedPhoto.assetEntity != null) {
+                                    final file = await selectedPhoto.assetEntity!.file;
+                                    if (file != null) {
+                                      photoToPass = selectedPhoto.copyWith(imageUrl: file.path);
+                                    }
+                                  }
+                                  if (!context.mounted) return;
                                   Navigator.pushNamed(
                                     context,
                                     CropPhotoPage.routeName,
-                                    arguments: selectedPhoto,
+                                    arguments: CropPhotoPageArguments(
+                                      photo: photoToPass,
+                                      flowArguments: widget.flowArguments,
+                                    ),
                                   );
                                 }
                               }
@@ -173,13 +207,15 @@ class _SelectPhotoViewState extends State<SelectPhotoView> {
                             vertical: 6.h,
                           ),
                           decoration: BoxDecoration(
-                            color: selectedPhotoId != null
+                            color: isNotEmpty
                                 ? const Color(0xFF8D38FD)
                                 : const Color(0xFFAEAEB2),
                             borderRadius: BorderRadius.circular(100.r),
                           ),
                           child: Text(
-                            S.of(context).select_photo_next,
+                            selectedPhotoIds.length > 1
+                                ? '${S.of(context).select_photo_next} (${selectedPhotoIds.length})'
+                                : S.of(context).select_photo_next,
                             style: TextStyle(
                               fontFamily: 'YuGothic',
                               fontSize: 12.sp,
@@ -275,7 +311,7 @@ class _SelectPhotoViewState extends State<SelectPhotoView> {
                     initial: () => const _LoadingView(),
                     loading: () => const _LoadingView(),
                     error: (message) => _ErrorView(message: message),
-                    success: (photos, selectedPhotoId) {
+                    success: (photos, selectedPhotoIds) {
                       final templates = photos
                           .where((p) => p.isTemplate)
                           .toList();
@@ -376,7 +412,12 @@ class _SelectPhotoViewState extends State<SelectPhotoView> {
                               itemCount: albumPhotos.length,
                               itemBuilder: (context, index) {
                                 final photo = albumPhotos[index];
-                                final isSelected = photo.id == selectedPhotoId;
+                                final isSelected = selectedPhotoIds.contains(
+                                  photo.id,
+                                );
+                                final selectionIndex = selectedPhotoIds.indexOf(
+                                  photo.id,
+                                );
 
                                 return GestureDetector(
                                   onTap: () {
@@ -398,73 +439,145 @@ class _SelectPhotoViewState extends State<SelectPhotoView> {
                                       padding: isSelected
                                           ? EdgeInsets.all(1.r)
                                           : EdgeInsets.zero,
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(
-                                          6.r,
-                                        ),
-                                        child: photo.imageUrl.startsWith('http')
-                                            ? Image.network(
-                                                photo.imageUrl,
-                                                fit: BoxFit.cover,
-                                                loadingBuilder:
-                                                    (
-                                                      context,
-                                                      child,
-                                                      loadingProgress,
-                                                    ) {
-                                                      if (loadingProgress == null) {
-                                                        return child;
-                                                      }
+                                      child: Stack(
+                                        fit: StackFit.expand,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(
+                                              6.r,
+                                            ),
+                                            child: photo.assetEntity != null
+                                                ? AssetEntityImage(
+                                                    photo.assetEntity!,
+                                                    isOriginal: false,
+                                                    thumbnailSize: const ThumbnailSize(200, 200),
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder: (context, error, stackTrace) {
                                                       return Container(
-                                                        color: const Color(
-                                                          0xFFF2F2F7,
-                                                        ),
-                                                        child: const Center(
-                                                          child: CircularProgressIndicator(
-                                                            strokeWidth: 2,
-                                                            valueColor:
-                                                                AlwaysStoppedAnimation<
-                                                                  Color
-                                                                >(Color(0xFF8D38FD)),
-                                                          ),
-                                                        ),
-                                                      );
-                                                    },
-                                                errorBuilder:
-                                                    (context, error, stackTrace) {
-                                                      return Container(
-                                                        color: const Color(
-                                                          0xFFE5E5EA,
-                                                        ),
+                                                        color: const Color(0xFFE5E5EA),
                                                         child: Icon(
                                                           Icons.image_not_supported,
-                                                          color: const Color(
-                                                            0xFFAEAEB2,
-                                                          ),
+                                                          color: const Color(0xFFAEAEB2),
                                                           size: 24.sp,
                                                         ),
                                                       );
                                                     },
-                                              )
-                                            : Image.file(
-                                                File(photo.imageUrl),
-                                                fit: BoxFit.cover,
-                                                errorBuilder:
-                                                    (context, error, stackTrace) {
-                                                      return Container(
-                                                        color: const Color(
-                                                          0xFFE5E5EA,
-                                                        ),
-                                                        child: Icon(
-                                                          Icons.image_not_supported,
-                                                          color: const Color(
-                                                            0xFFAEAEB2,
-                                                          ),
-                                                          size: 24.sp,
-                                                        ),
-                                                      );
-                                                    },
+                                                  )
+                                                : photo.imageUrl.startsWith(
+                                                    'http',
+                                                  )
+                                                    ? Image.network(
+                                                        photo.imageUrl,
+                                                        fit: BoxFit.cover,
+                                                        loadingBuilder:
+                                                            (
+                                                              context,
+                                                              child,
+                                                              loadingProgress,
+                                                            ) {
+                                                              if (loadingProgress ==
+                                                                  null) {
+                                                                return child;
+                                                              }
+                                                              return Container(
+                                                                color: const Color(
+                                                                  0xFFF2F2F7,
+                                                                ),
+                                                                child: const Center(
+                                                                  child: CircularProgressIndicator(
+                                                                    strokeWidth: 2,
+                                                                    valueColor:
+                                                                        AlwaysStoppedAnimation<
+                                                                          Color
+                                                                        >(
+                                                                          Color(
+                                                                            0xFF8D38FD,
+                                                                          ),
+                                                                        ),
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                        errorBuilder:
+                                                            (
+                                                              context,
+                                                              error,
+                                                              stackTrace,
+                                                            ) {
+                                                              return Container(
+                                                                color: const Color(
+                                                                  0xFFE5E5EA,
+                                                                ),
+                                                                child: Icon(
+                                                                  Icons
+                                                                      .image_not_supported,
+                                                                  color:
+                                                                      const Color(
+                                                                        0xFFAEAEB2,
+                                                                      ),
+                                                                  size: 24.sp,
+                                                                ),
+                                                              );
+                                                            },
+                                                      )
+                                                    : Image.file(
+                                                        File(photo.imageUrl),
+                                                        fit: BoxFit.cover,
+                                                        errorBuilder:
+                                                            (
+                                                              context,
+                                                              error,
+                                                              stackTrace,
+                                                            ) {
+                                                              return Container(
+                                                                color: const Color(
+                                                                  0xFFE5E5EA,
+                                                                ),
+                                                                child: Icon(
+                                                                  Icons
+                                                                      .image_not_supported,
+                                                                  color:
+                                                                      const Color(
+                                                                        0xFFAEAEB2,
+                                                                      ),
+                                                                  size: 24.sp,
+                                                                ),
+                                                              );
+                                                            },
+                                                      ),
+                                          ),
+                                          if (isSelected)
+                                            Positioned(
+                                              top: 4.h,
+                                              right: 4.w,
+                                              child: Container(
+                                                width: 18.w,
+                                                height: 18.h,
+                                                decoration: BoxDecoration(
+                                                  color: const Color(
+                                                    0xFF8D38FD,
+                                                  ),
+                                                  shape: BoxShape.circle,
+                                                  border: Border.all(
+                                                    color: Colors.white,
+                                                    width: 1.5.r,
+                                                  ),
+                                                ),
+                                                child: Center(
+                                                  child: Text(
+                                                    '${selectionIndex + 1}',
+                                                    style: TextStyle(
+                                                      fontFamily: 'YuGothic',
+                                                      fontSize: 10.sp,
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                ),
                                               ),
+                                            ),
+                                        ],
                                       ),
                                     ),
                                   ),

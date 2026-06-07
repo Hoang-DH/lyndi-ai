@@ -65,8 +65,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/expand.svg
   String get expand => 'assets/icons/expand.svg';
 
+  /// File path: assets/icons/flip.svg
+  String get flip => 'assets/icons/flip.svg';
+
   /// File path: assets/icons/gallery.svg
   String get gallery => 'assets/icons/gallery.svg';
+
+  /// File path: assets/icons/gallery_empty.svg
+  String get galleryEmpty => 'assets/icons/gallery_empty.svg';
 
   /// File path: assets/icons/home.svg
   String get home => 'assets/icons/home.svg';
@@ -110,7 +116,9 @@ class $AssetsIconsGen {
     diamond,
     enhance,
     expand,
+    flip,
     gallery,
+    galleryEmpty,
     home,
     homeBlack24dp,
     icArrowLeft,

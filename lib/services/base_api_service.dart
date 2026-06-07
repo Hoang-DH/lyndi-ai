@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:vnasa/lib.dart';
 import 'package:get_it/get_it.dart';
@@ -16,7 +17,29 @@ class BaseApiService {
           );
         }
         if (error.type == DioExceptionType.badResponse) {
-          return AppErrorDto.fromJson((error).response?.data);
+          final data = error.response?.data;
+          if (data is Map<String, dynamic>) {
+            return AppErrorDto.fromJson(data);
+          } else if (data is List<int>) {
+            try {
+              final decodedString = utf8.decode(data);
+              final decodedJson = json.decode(decodedString);
+              if (decodedJson is Map<String, dynamic>) {
+                return AppErrorDto.fromJson(decodedJson);
+              }
+            } catch (_) {}
+          } else if (data is String) {
+            try {
+              final decodedJson = json.decode(data);
+              if (decodedJson is Map<String, dynamic>) {
+                return AppErrorDto.fromJson(decodedJson);
+              }
+            } catch (_) {}
+          }
+          return AppErrorDto(
+            'Something went wrong',
+            DioExceptionType.badResponse.toString(),
+          );
         }
         if (error.type == DioExceptionType.connectionTimeout) {
           return AppErrorDto(

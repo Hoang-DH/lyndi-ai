@@ -7,16 +7,18 @@ Future initializeDependencies() async {
   //region Local Service
   GetIt.instance.registerSingleton(await SharedPreferences.getInstance());
 
+  final localService = LocalService();
+  GetIt.instance.registerSingleton(localService);
+
   final baseUrl = Env.instance.baseURL;
 
   Dio dio = Dio(BaseOptions(baseUrl: baseUrl));
+  dio.interceptors.add(ClientIdInterceptor(localService.getDeviceId()));
   dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
 
   GetIt.instance.registerSingleton(dio);
 
   GetIt.instance.registerLazySingleton(() => NavigationService());
-
-  GetIt.instance.registerSingleton(LocalService());
 
   //region OAuth Manager
   Oauth2Manager<AuthenticationDto> oauth2manager =
@@ -67,5 +69,24 @@ Future initializeDependencies() async {
   );
   GetIt.instance.registerFactory<CropPhotoCubit>(
     () => CropPhotoCubit(cropPhotoApiService: GetIt.instance.get()),
+  );
+  GetIt.instance.registerSingleton<GalleryApiService>(GalleryApiServiceImpl());
+  GetIt.instance.registerFactory<GalleryCubit>(
+    () => GalleryCubit(galleryApiService: GetIt.instance.get()),
+  );
+  GetIt.instance.registerSingleton<AIPromptApiService>(
+    AIPromptApiServiceImpl(),
+  );
+  GetIt.instance.registerFactory<AIPromptCubit>(
+    () => AIPromptCubit(aiPromptApiService: GetIt.instance.get()),
+  );
+  GetIt.instance.registerSingleton<VideoGenApiService>(
+    VideoGenApiServiceImpl(),
+  );
+  GetIt.instance.registerFactory<VideoGenCubit>(
+    () => VideoGenCubit(videoGenApiService: GetIt.instance.get()),
+  );
+  GetIt.instance.registerFactory<ResultCubit>(
+    () => ResultCubit(dio: GetIt.instance.get()),
   );
 }

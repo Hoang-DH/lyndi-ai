@@ -6,7 +6,7 @@ class SelectPhotoState with _$SelectPhotoState {
   const factory SelectPhotoState.loading() = _Loading;
   const factory SelectPhotoState.success({
     required List<AlbumPhotoDto> photos,
-    String? selectedPhotoId,
+    @Default(<String>[]) List<String> selectedPhotoIds,
   }) = _Success;
   const factory SelectPhotoState.error(String message) = _Error;
 }

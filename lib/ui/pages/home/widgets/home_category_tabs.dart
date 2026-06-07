@@ -4,7 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:vnasa/lib.dart';
 
 class HomeCategoryTabs extends StatefulWidget {
-  const HomeCategoryTabs({super.key});
+  final ValueChanged<int>? onSelectTab;
+
+  const HomeCategoryTabs({super.key, this.onSelectTab});
 
   @override
   State<HomeCategoryTabs> createState() => _HomeCategoryTabsState();
@@ -30,7 +32,9 @@ class _HomeCategoryTabsState extends State<HomeCategoryTabs> {
                   context,
                   iconPath: Assets.icons.aiPromptTab,
                   label: S.of(context).home_tab_ai_prompt,
-                  onTap: () {},
+                  onTap: () {
+                    widget.onSelectTab?.call(3);
+                  },
                 ),
               ),
               Expanded(

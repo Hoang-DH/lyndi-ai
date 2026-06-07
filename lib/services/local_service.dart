@@ -2,13 +2,15 @@ import 'dart:convert';
 import 'package:vnasa/lib.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 class LocalService {
   final String kKeyAuth = 'key_auth';
   final String kKeyDeviceToken = 'key_device_token';
+  final String kKeyDeviceId = 'key_device_id';
 
   /// NOTE: List key not delete when user logout
-  final List<String> keyExcludes = [];
+  final List<String> keyExcludes = ['key_device_id'];
 
   final SharedPreferences sharedPreferences = GetIt.instance.get();
 
@@ -43,6 +45,15 @@ class LocalService {
 
   String getDeviceToken() {
     return sharedPreferences.getString(kKeyDeviceToken) ?? "";
+  }
+
+  String getDeviceId() {
+    String? deviceId = sharedPreferences.getString(kKeyDeviceId);
+    if (deviceId == null || deviceId.isEmpty) {
+      deviceId = const Uuid().v4();
+      sharedPreferences.setString(kKeyDeviceId, deviceId);
+    }
+    return deviceId;
   }
 
   Future clear() async {

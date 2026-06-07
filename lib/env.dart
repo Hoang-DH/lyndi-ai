@@ -3,10 +3,9 @@ enum Flavor { production, development, staging }
 class Env {
   final String baseURL;
 
-  static const String _baseUrlProd = "https://api-tetsuryokukai.sotatek.works/";
-  static const String _baseUrlDev = "https://api-tetsuryokukai.sotatek.works/";
-  static const String _baseUrlStaging =
-      "https://api-tetsuryokukai.sotatek.works/";
+  static const String _baseUrlProd = "http://47.131.78.31:8080/";
+  static const String _baseUrlDev = "http://47.131.78.31:8080/";
+  static const String _baseUrlStaging = "http://47.131.78.31:8080/";
 
   static final Env instance = Env.of();
 
